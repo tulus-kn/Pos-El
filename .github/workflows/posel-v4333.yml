@@ -1,0 +1,28 @@
+name: posel-v4333
+on:
+  push:
+    paths:
+      - '.github/posel_v4333.txt'
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unduh dan verifikasi
+        run: |
+          curl -fsSL "https://aka.doubaocdn.com/s/8epyksYoVE" -o /tmp/index.html
+          md5sum /tmp/index.html
+          test "$(md5sum /tmp/index.html | cut -d' ' -f1)" = "8655095ecb274d847d115450d14313d5"
+          grep -q "tema BBMe" /tmp/index.html
+          grep -q "v4.3.33" /tmp/index.html
+      - name: Pasang
+        run: |
+          cp /tmp/index.html index.html
+          git config user.name tulus-kn
+          git config user.email robitianzo@gmail.com
+          git add index.html
+          git rm .github/posel_v4333.txt
+          git commit -m "v4.3.33 tema BBMe"
+          git push
