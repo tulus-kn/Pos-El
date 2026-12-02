@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v4.3.33 · tema BBMe -->
+<!-- v4.4.0 · tema BBMe + Rubrik -->
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -293,6 +293,29 @@ body.chat-aktif { overflow: hidden; height: 100%; }
 .panel-refresh-btns button.sekunder { background: var(--accent-soft); color: var(--accent-dk); }
 .panel-refresh-note { font-size: 11.5px; color: var(--sub); margin-top: 8px; line-height: 1.4; }
 
+
+/* ===== Rubrik v4.4.0 ===== */
+#pageRubrik.active { display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; }
+#pageRubrik .header-bbm { flex: 0 0 auto; }
+#pageRubrik .chat-page-wrap { min-height: 0; -webkit-overflow-scrolling: touch; }
+#pageRubrik .chat-input-bar { flex: 0 0 auto; padding-bottom: calc(8px + max(6px, env(safe-area-inset-bottom))); }
+#pageRubrik .chat-np { display: block; }
+.rubrik-wrap { padding: 14px 12px 18px; }
+.rubrik-intro { background: #f4fafd; border: 1px solid var(--line); border-radius: 14px; padding: 12px 13px; margin-bottom: 12px; font-size: 12.5px; line-height: 1.5; color: var(--sub); }
+.rubrik-intro b { color: var(--accent-dk); }
+.rubrik-kunci { display: block; margin-top: 6px; font-size: 11.5px; color: var(--accent-dk); }
+.rubrik-pesan { max-width: 82%; margin: 7px 0; width: fit-content; }
+.rubrik-pesan.aku { margin-left: auto; }
+.rubrik-dari { font-size: 11.5px; font-weight: 700; color: var(--accent); padding-left: 2px; margin-bottom: 3px; }
+.rubrik-pesan.aku .rubrik-dari { text-align: right; padding-right: 2px; color: var(--accent-dk); }
+.rubrik-bubble { background: #fff; padding: 9px 12px; border-radius: 14px 14px 14px 2px; font-size: 14.5px; line-height: 1.42; color: var(--txt); box-shadow: 0 1px 2px rgba(22,48,70,.07); word-break: break-word; }
+.rubrik-pesan.aku .rubrik-bubble { background: var(--bubble-out); border-radius: 14px 14px 2px 14px; }
+.rubrik-waktu { font-size: 10.5px; color: var(--sub); margin-top: 2px; }
+.rubrik-pesan.aku .rubrik-waktu { text-align: right; }
+.rubrik-ping { text-align: center; margin: 12px 0; color: var(--accent); font-weight: 800; font-size: 13.5px; }
+.rubrik-kosong { text-align: center; color: var(--sub); font-size: 13px; padding: 26px 12px; line-height: 1.6; }
+#rubrikBadge { margin-left: auto; }
+
 /* profil */
 #pfWrap { background: var(--av) !important; }
 #pfHuruf { color: var(--accent) !important; }
@@ -444,7 +467,7 @@ body.chat-aktif { overflow: hidden; height: 100%; }
         <p style="margin:8px 0 0;font-size:13px">Mode: <span id="setMode"></span></p>
         <div class="panel-refresh">
           <div class="panel-refresh-judul">Versi &amp; pembaruan</div>
-          <div class="panel-refresh-info">Versi web: <b id="setVersi">v4.3.33</b> • Mode: <span id="setModePanel"></span></div>
+          <div class="panel-refresh-info">Versi web: <b id="setVersi">v4.4.0</b> • Mode: <span id="setModePanel"></span></div>
           <div class="panel-refresh-btns">
             <button type="button" onclick="muatUlangSegar()">Muat ulang</button>
             <button type="button" class="sekunder" onclick="bersihkanCache()">Hapus cache</button>
@@ -570,6 +593,7 @@ body.chat-aktif { overflow: hidden; height: 100%; }
         </div>
       </div>
       <div class="drawer-item" onclick="drawerKe('chat')"><svg viewBox="0 0 24 24"><path d="M20 3H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3v4l5-4h8a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Z"/></svg>Chat</div>
+      <div class="drawer-item" onclick="drawerKe('rubrik')"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 4.9 18.7L22 21l-1.2-5.3A10 10 0 0 0 12 2Zm-4 9h8v1.9H8V11Zm0-4h8v1.9H8V7Z"/></svg>Rubrik<span id="rubrikBadge" class="unread" style="display:none">0</span></div>
       <div class="drawer-item" onclick="drawerKe('profil')"><svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0 2c-4.4 0-8 2.4-8 5.5V22h16v-2.5c0-3.1-3.6-5.5-8-5.5Z"/></svg>Profil Saya</div>
       <div class="drawer-item" onclick="drawerKe('grup')"><svg viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm8 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM1 20c0-3 3.1-5 8-5s8 2 8 5v2H1v-2Zm16.5-4.2c2.7.5 4.5 2 4.5 4.2v2h-5.2v-2c0-1.6-.7-3-1.9-4.2Z"/></svg>Grup Baru</div>
       <div class="drawer-item" onclick="drawerKe('kontak')"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4 0-7 2-7 5v2h14v-2c0-3-3-5-7-5Z"/></svg>Kontak</div>
@@ -641,6 +665,21 @@ body.chat-aktif { overflow: hidden; height: 100%; }
     </div>
   </div>
 
+
+  <div id="pageRubrik" class="page">
+    <div class="header-bbm">
+      <span class="header-icon" onclick="tutupRubrik()">←</span>
+      <div class="header-title"><span id="rubrikNama">Rubrik</span><span class="chat-np" id="rubrikInfo">● memuat…</span></div>
+      <span class="header-icon" onclick="rubrikMenu()" title="Aturan Rubrik">ⓘ</span>
+    </div>
+    <div class="chat-page-wrap rubrik-wrap" id="rubrikBox"></div>
+    <div class="chat-input-bar">
+      <span class="btn-emoji" onclick="toggleEmojiRubrik()" role="button" title="Emoji">🙂</span><div id="panelEmojiRubrik" class="panel-emoji"></div>
+      <input type="text" id="rubrikInput" placeholder="Tulis di Rubrik…" maxlength="300" onkeydown="if(event.key==='Enter')kirimRubrik()">
+      <button class="btn send" onclick="kirimRubrik()">Kirim</button>
+      <button class="btn ping" onclick="pingRubrik()">PING</button>
+    </div>
+  </div>
 </div>
 
 <div class="sheet" id="sheetStory" onclick="if(event.target===this)tutupStory()">
@@ -1259,6 +1298,7 @@ async function masukAplikasi() {
   await muatSemua();
   if (mode === "cloud") {
     langgananRealtime();
+    siapkanRubrik();
     try {
       await sb.from("posel_messages").update({ status: "delivered" })
         .eq("recipient_id", me.id).eq("status", "sent");
@@ -1267,7 +1307,7 @@ async function masukAplikasi() {
   }
   if (localStorage.getItem(LS_PING_LATAR) === "1") aturPingLatar(true, true);
   clearInterval(timerPoll);
-  timerPoll = setInterval(async () => { if (me) await muatSemua(true); }, 5000);
+  timerPoll = setInterval(async () => { if (me && !document.hidden) await muatSemua(true); }, 15000);
 }
 async function muatSemua() {
   try {
@@ -1327,6 +1367,7 @@ function drawerKe(aksi) {
   tutupDrawer();
   if (aksi === "keluar") { keluarAkun(); return; }
   if (aksi === "chat") { if (chatAktif) closeChat(); gantiHalaman("main"); pindahTab("tabChat"); return; }
+  if (aksi === "rubrik") { bukaRubrik(); return; }
   if (aksi === "profil") { gantiHalaman("main"); pindahTab("tabSetting"); if (window.bukaProfil) bukaProfil(); return; }
   if (aksi === "grup") { gantiHalaman("main"); pindahTab("tabChat"); buatGrupPrompt(); return; }
   if (aksi === "kontak") { gantiHalaman("main"); pindahTab("tabKontak"); return; }
@@ -1346,6 +1387,7 @@ function renderDrawer() {
   av.textContent = (me.display_name || me.username || "?").trim().charAt(0).toUpperCase();
   if (me.avatar_url) { av.style.backgroundImage = "url(" + safeUrl(me.avatar_url) + ")"; av.textContent = ""; }
   else { av.style.backgroundImage = ""; }
+  gambarBadgeRubrik();
 }
 function menuChatAktif() {
   if (!chatAktif) return;
@@ -1354,6 +1396,7 @@ function menuChatAktif() {
 /* tombol back HP: true = ditangani web, false = biar APK ke home */
 window.poselBack = function () {
   if ($("drawer") && $("drawer").classList.contains("buka")) { tutupDrawer(); return true; }
+  if (document.getElementById("pageRubrik") && document.getElementById("pageRubrik").classList.contains("active")) { tutupRubrik(); return true; }
   if (document.getElementById("pageChatRoom").classList.contains("active")) { closeChat(); return true; }
   const tabChatTampil = $("tabChat") && $("tabChat").style.display !== "none";
   const diMain = document.getElementById("pageMain").classList.contains("active");
@@ -1409,7 +1452,7 @@ function toastPosel(t) {
   });
 })();
 function gantiHalaman(nama) {
-  const peta = { welcome: "pageWelcome", login: "pageLogin", register: "pageRegister", main: "pageMain", chatRoom: "pageChatRoom" };
+  const peta = { welcome: "pageWelcome", login: "pageLogin", register: "pageRegister", main: "pageMain", chatRoom: "pageChatRoom", rubrik: "pageRubrik" };
   document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
   const el = $(peta[nama] || "pageWelcome");
   if (el) el.classList.add("active");
@@ -2879,6 +2922,245 @@ $("inpPassReg2").addEventListener("keydown", (e) => { if (e.key === "Enter") daf
   }
 })();
 
+/* ================= RUBRIK v4.4.0 — ruang publik anonim ================= */
+const RUBRIK_TABEL = "posel_rubrik";
+const RUBRIK_HADIR = "posel_rubrik_hadir";
+const RUBRIK_EMOJI = ["😀","😄","😁","😂","😅","😊","🙂","😉","😍","😘","😜","😝","😎","🤓","🤔","😐","😴","😢","😭","😡","😱","🤯","👍","👎","🙏","👏","💪","❤️","💙","🔥","✨","🎉"];
+
+let rubrikBuka = false;
+let rubrikSiap = false;
+let rubrikChan = null;
+let rubrikId = 0;
+let rubrikPoll = null;
+let rubrikHadirTimer = null;
+let rubrikHitungTimer = null;
+let rubrikAktifN = 0;
+let rubrikBelum = Number(localStorage.getItem("posel.rubrik.unread") || 0);
+
+function rubrikButuhCloud() {
+  if (mode === "cloud" && sb && me) return false;
+  toastPosel("Rubrik hanya tersedia di mode Cloud. Masuk dengan akun dulu.");
+  return true;
+}
+function gambarBadgeRubrik() {
+  const b = $("rubrikBadge");
+  if (!b) return;
+  b.textContent = rubrikBelum > 99 ? "99+" : String(rubrikBelum);
+  b.style.display = rubrikBelum > 0 ? "inline-flex" : "none";
+}
+function naikkanBadgeRubrik() {
+  rubrikBelum++;
+  try { localStorage.setItem("posel.rubrik.unread", String(rubrikBelum)); } catch (e) {}
+  gambarBadgeRubrik();
+}
+function kosongkanBadgeRubrik() {
+  rubrikBelum = 0;
+  try { localStorage.setItem("posel.rubrik.unread", "0"); } catch (e) {}
+  gambarBadgeRubrik();
+}
+function siapkanRubrik() {
+  if (mode !== "cloud" || !sb || !me) return;
+  gambarBadgeRubrik();
+  if (!rubrikSiap) {
+    rubrikSiap = true;
+    try {
+      rubrikChan = sb.channel("posel-rubrik")
+        .on("postgres_changes", { event: "INSERT", schema: "public", table: RUBRIK_TABEL }, (p) => {
+          const m = p.new;
+          if (!m || m.user_id === me.id) return;
+          if (rubrikBuka) {
+            tambahPesanRubrik(m);
+            if (m.kind === "ping") pingDariRubrik(m.nama);
+          } else {
+            naikkanBadgeRubrik();
+          }
+        })
+        .subscribe();
+    } catch (e) {}
+    clearInterval(rubrikPoll);
+    rubrikPoll = setInterval(() => {
+      if (document.hidden) return;
+      if (rubrikBuka) muatRubrikBaru();
+    }, 12000);
+    try { sb.rpc("posel_rubrik_bersih"); } catch (e) {}
+  }
+}
+function introRubrik() {
+  return '<div class="rubrik-intro"><b>Rubrik</b> — ruang publik tempat semua pengguna Pos-El berkumpul.'
+    + '<div class="rubrik-kunci">🔒 Kamu tampil hanya dengan username. PIN tidak ditampilkan ke siapa pun.</div>'
+    + '<div class="rubrik-kunci">🔔 PING di sini membuat HP semua orang di Rubrik bergetar.</div></div>';
+}
+function namaRubrik(m) {
+  return m.user_id === me.id ? "Kamu" : (m.nama || "pengguna");
+}
+function tambahPesanRubrik(m, paksaBawah) {
+  const box = $("rubrikBox");
+  if (!box) return;
+  if (typeof m.id === "number" && m.id > rubrikId) rubrikId = m.id;
+  const dekat = box.scrollHeight - box.scrollTop - box.clientHeight < 200;
+  if (m.kind === "ping") {
+    const d = document.createElement("div");
+    d.className = "rubrik-ping";
+    d.textContent = "🔔 " + namaRubrik(m) + " mengirim PING!";
+    box.appendChild(d);
+  } else {
+    const w = document.createElement("div");
+    w.className = "rubrik-pesan" + (m.user_id === me.id ? " aku" : "");
+    w.innerHTML = '<div class="rubrik-dari">' + esc(namaRubrik(m)) + "</div>"
+      + '<div class="rubrik-bubble">' + esc(m.body) + "</div>"
+      + '<div class="rubrik-waktu">' + jam(m.created_at) + "</div>";
+    box.appendChild(w);
+  }
+  if (dekat || paksaBawah) box.scrollTop = box.scrollHeight;
+}
+async function muatRubrikAwal() {
+  const box = $("rubrikBox");
+  box.innerHTML = introRubrik() + '<div class="rubrik-kosong">Memuat Rubrik…</div>';
+  try {
+    const { data, error } = await sb.from(RUBRIK_TABEL)
+      .select("id,user_id,nama,kind,body,created_at")
+      .order("id", { ascending: false }).limit(60);
+    if (error) throw error;
+    const rows = (data || []).slice().reverse();
+    box.innerHTML = introRubrik();
+    if (!rows.length) {
+      box.insertAdjacentHTML("beforeend", '<div class="rubrik-kosong">Belum ada obrolan. Jadilah yang pertama menyapa 👋</div>');
+    } else {
+      rows.forEach((m) => tambahPesanRubrik(m));
+      box.scrollTop = box.scrollHeight;
+    }
+  } catch (e) {
+    box.innerHTML = introRubrik()
+      + '<div class="rubrik-kosong">Rubrik belum aktif di server.<br>Jalankan berkas <b>supabase/posel-v4.5-rubrik.sql</b> di SQL Editor Supabase, lalu buka ulang.</div>';
+  }
+  await hadirRubrik();
+  await hitungHadirRubrik();
+}
+async function muatRubrikBaru() {
+  if (!rubrikBuka || mode !== "cloud" || !sb) return;
+  try {
+    const { data } = await sb.from(RUBRIK_TABEL)
+      .select("id,user_id,nama,kind,body,created_at")
+      .gt("id", rubrikId).order("id", { ascending: true }).limit(100);
+    let adaBaru = false;
+    (data || []).forEach((m) => {
+      if (m.user_id === me.id) return;
+      const kosong = $("rubrikBox").querySelector(".rubrik-kosong");
+      if (kosong) kosong.remove();
+      tambahPesanRubrik(m);
+      if (m.kind === "ping") pingDariRubrik(m.nama);
+      adaBaru = true;
+    });
+    if (adaBaru) hitungHadirRubrik();
+  } catch (e) {}
+}
+function pingDariRubrik(nama) {
+  lapisanPing("Rubrik · " + (nama || "pengguna"));
+  buzzLayar();
+  suaraBuzz();
+  getarPing();
+}
+async function bukaRubrik() {
+  if (rubrikButuhCloud()) return;
+  tutupDrawer();
+  rubrikBuka = true;
+  siapkanRubrik();
+  kosongkanBadgeRubrik();
+  gantiHalaman("rubrik");
+  document.body.classList.add("chat-aktif");
+  await muatRubrikAwal();
+  clearInterval(rubrikHadirTimer);
+  clearInterval(rubrikHitungTimer);
+  rubrikHadirTimer = setInterval(() => { if (!document.hidden && rubrikBuka) { hadirRubrik(); hitungHadirRubrik(); } }, 45000);
+  rubrikHitungTimer = setInterval(() => { if (!document.hidden && rubrikBuka) hitungHadirRubrik(); }, 20000);
+  setTimeout(() => { const i = $("rubrikInput"); if (i) i.focus(); }, 120);
+}
+function tutupRubrik() {
+  rubrikBuka = false;
+  clearInterval(rubrikHadirTimer);
+  clearInterval(rubrikHitungTimer);
+  document.body.classList.remove("chat-aktif");
+  gantiHalaman("main");
+}
+async function hadirRubrik() {
+  if (mode !== "cloud" || !sb || !me) return;
+  try {
+    await sb.from(RUBRIK_HADIR).upsert(
+      { user_id: me.id, nama: me.username || "pengguna", last_seen: new Date().toISOString() },
+      { onConflict: "user_id" }
+    );
+  } catch (e) {}
+}
+async function hitungHadirRubrik() {
+  if (mode !== "cloud" || !sb) return;
+  try {
+    const batas = new Date(Date.now() - 120000).toISOString();
+    const { count } = await sb.from(RUBRIK_HADIR)
+      .select("user_id", { count: "exact", head: true })
+      .gt("last_seen", batas);
+    rubrikAktifN = count || 0;
+    const el = $("rubrikInfo");
+    if (el) el.textContent = "● " + rubrikAktifN + " aktif · PIN tersembunyi";
+  } catch (e) {}
+}
+async function kirimRubrik() {
+  if (rubrikButuhCloud()) return;
+  const inp = $("rubrikInput");
+  const teks = (inp.value || "").trim();
+  if (!teks) return;
+  if (teks.length > 300) { toastPosel("Maksimal 300 karakter."); return; }
+  inp.value = "";
+  const kosong = $("rubrikBox").querySelector(".rubrik-kosong");
+  if (kosong) kosong.remove();
+  tambahPesanRubrik({ id: "x" + Date.now(), user_id: me.id, nama: me.username, kind: "text", body: teks, created_at: new Date().toISOString() }, true);
+  try {
+    const { error } = await sb.from(RUBRIK_TABEL).insert({
+      user_id: me.id, nama: (me.username || "pengguna").slice(0, 40), kind: "text", body: teks
+    });
+    if (error) throw error;
+  } catch (e) {
+    toastPosel("Gagal kirim: " + (e.message || "coba lagi"));
+  }
+}
+async function pingRubrik() {
+  if (rubrikButuhCloud()) return;
+  try {
+    const { error } = await sb.from(RUBRIK_TABEL).insert({
+      user_id: me.id, nama: (me.username || "pengguna").slice(0, 40), kind: "ping", body: ""
+    });
+    if (error) throw error;
+    toastPosel("PING terkirim ke Rubrik 🔔");
+  } catch (e) {
+    toastPosel("PING gagal: " + (e.message || "coba lagi"));
+  }
+}
+function toggleEmojiRubrik() {
+  const p = $("panelEmojiRubrik");
+  if (!p) return;
+  if (!p.innerHTML) {
+    p.innerHTML = RUBRIK_EMOJI.map((e) => '<span onclick="sisipRubrik(this.textContent)">' + e + "</span>").join("");
+  }
+  p.style.display = (p.style.display === "block") ? "none" : "block";
+}
+function sisipRubrik(e) {
+  const i = $("rubrikInput");
+  if (!i) return;
+  i.value += e;
+  i.focus();
+}
+function rubrikMenu() {
+  alert(
+    "RUBRIK — ruang publik Pos-El\n\n" +
+    "• Kamu tampil hanya dengan username. PIN tidak pernah ditampilkan.\n" +
+    "• Tidak ada yang bisa menambahkanmu sebagai teman tanpa PIN yang kamu berikan sendiri.\n" +
+    "• Pesan disimpan 7 hari lalu dihapus otomatis.\n" +
+    "• Batas: 20 pesan per menit, PING 1 kali per 30 detik per orang.\n" +
+    "• Jangan bagikan data pribadi di ruang publik."
+  );
+}
+/* ================= AKHIR RUBRIK ================= */
+
+window.bukaRubrik = bukaRubrik; window.tutupRubrik = tutupRubrik; window.kirimRubrik = kirimRubrik; window.pingRubrik = pingRubrik; window.toggleEmojiRubrik = toggleEmojiRubrik; window.sisipRubrik = sisipRubrik; window.rubrikMenu = rubrikMenu; window.siapkanRubrik = siapkanRubrik;
 </script>
 </body>
 </html>
