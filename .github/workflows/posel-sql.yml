@@ -1,0 +1,25 @@
+name: posel-sql
+on:
+  push:
+    paths:
+      - '.github/posel_sql.txt'
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unduh SQL
+        run: |
+          mkdir -p supabase
+          curl -fsSL "https://aka.doubaocdn.com/s/doIXvfJIVy" -o supabase/posel-v4.5-rubrik.sql
+          grep -q "posel_rubrik_cek_laju" supabase/posel-v4.5-rubrik.sql
+      - name: Pasang
+        run: |
+          git config user.name tulus-kn
+          git config user.email robitianzo@gmail.com
+          git add supabase/posel-v4.5-rubrik.sql
+          git rm .github/posel_sql.txt
+          git commit -m "tambah supabase/posel-v4.5-rubrik.sql"
+          git push
