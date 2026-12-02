@@ -2969,8 +2969,7 @@ function siapkanRubrik() {
           const m = p.new;
           if (!m || m.user_id === me.id) return;
           if (rubrikBuka) {
-            tambahPesanRubrik(m);
-            if (m.kind === "ping") pingDariRubrik(m.nama);
+            if (tambahPesanRubrik(m) && m.kind === "ping") pingDariRubrik(m.nama);
           } else {
             naikkanBadgeRubrik();
           }
@@ -2993,10 +2992,16 @@ function introRubrik() {
 function namaRubrik(m) {
   return m.user_id === me.id ? "Kamu" : (m.nama || "pengguna");
 }
+const rubrikTerlihat = new Set();
 function tambahPesanRubrik(m, paksaBawah) {
   const box = $("rubrikBox");
-  if (!box) return;
-  if (typeof m.id === "number" && m.id > rubrikId) rubrikId = m.id;
+  if (!box) return false;
+  if (typeof m.id === "number") {
+    if (rubrikTerlihat.has(m.id)) return false;
+    rubrikTerlihat.add(m.id);
+    if (rubrikTerlihat.size > 400) rubrikTerlihat.delete(rubrikTerlihat.values().next().value);
+    if (m.id > rubrikId) rubrikId = m.id;
+  }
   const dekat = box.scrollHeight - box.scrollTop - box.clientHeight < 200;
   if (m.kind === "ping") {
     const d = document.createElement("div");
@@ -3012,6 +3017,7 @@ function tambahPesanRubrik(m, paksaBawah) {
     box.appendChild(w);
   }
   if (dekat || paksaBawah) box.scrollTop = box.scrollHeight;
+  return true;
 }
 async function muatRubrikAwal() {
   const box = $("rubrikBox");
@@ -3047,8 +3053,7 @@ async function muatRubrikBaru() {
       if (m.user_id === me.id) return;
       const kosong = $("rubrikBox").querySelector(".rubrik-kosong");
       if (kosong) kosong.remove();
-      tambahPesanRubrik(m);
-      if (m.kind === "ping") pingDariRubrik(m.nama);
+      if (tambahPesanRubrik(m) && m.kind === "ping") pingDariRubrik(m.nama);
       adaBaru = true;
     });
     if (adaBaru) hitungHadirRubrik();
@@ -3119,6 +3124,9 @@ async function kirimRubrik() {
     });
     if (error) throw error;
   } catch (e) {
+    const ps = $("rubrikBox").querySelectorAll(".rubrik-pesan");
+    if (ps.length) ps[ps.length - 1].remove();
+    inp.value = teks;
     toastPosel("Gagal kirim: " + (e.message || "coba lagi"));
   }
 }
