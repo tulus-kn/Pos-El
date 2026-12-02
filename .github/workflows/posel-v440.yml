@@ -1,0 +1,28 @@
+name: posel-v440
+on:
+  push:
+    paths:
+      - '.github/posel_v440.txt'
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unduh dan verifikasi
+        run: |
+          curl -fsSL "https://aka.doubaocdn.com/s/MniLIFQN7m" -o /tmp/index.html
+          md5sum /tmp/index.html
+          test "$(md5sum /tmp/index.html | cut -d' ' -f1)" = "7de4143c334507db7d577ec2e629ee45"
+          grep -q "pageRubrik" /tmp/index.html
+          grep -q "v4.4.0" /tmp/index.html
+      - name: Pasang
+        run: |
+          cp /tmp/index.html index.html
+          git config user.name tulus-kn
+          git config user.email robitianzo@gmail.com
+          git add index.html
+          git rm .github/posel_v440.txt
+          git commit -m "v4.4.0 Rubrik"
+          git push
