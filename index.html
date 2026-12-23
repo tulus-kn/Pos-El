@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v4.12.0 · tema BBMe + Rubrik -->
+<!-- v4.13.0 · tema BBMe + Rubrik -->
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -237,7 +237,7 @@ body.chat-aktif { overflow: hidden; height: 100%; }
 .chat-input-bar { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: #fff; border-top: 1px solid var(--line); }
 .chat-input-bar input { flex: 1; padding: 11px 14px; border-radius: 20px; border: 1px solid transparent; font-size: 15px; outline: none; min-width: 0; background: var(--field); color: var(--txt); }
 .chat-input-bar input:focus { background: #fff; border-color: #bfe3f2; }
-.btn-attach, .btn-emoji, .btn-mic { width: 34px; height: 42px; color: var(--accent); font-size: 19px; display: grid; place-items: center; flex-shrink: 0; }
+.btn-attach, .btn-emoji { width: 34px; height: 42px; color: var(--accent); font-size: 19px; display: grid; place-items: center; flex-shrink: 0; }
 .chat-input-bar .btn { height: 42px; flex-shrink: 0; border-radius: 21px; }
 
 /* ========== TAB BAWAH ========== */
@@ -262,15 +262,6 @@ body.chat-aktif { overflow: hidden; height: 100%; }
 .pass-eye { position: absolute; right: 9px; top: 50%; transform: translateY(-50%); font-size: 11.5px; font-weight: 700; letter-spacing: .3px; color: var(--accent); text-transform: uppercase; cursor: pointer; padding: 9px 5px; user-select: none; -webkit-user-select: none; }
 .pass-eye:active { color: var(--accent-dk); }
 .chat-input-bar { position: relative; }
-.btn-attach, .btn-emoji, .btn-mic { cursor: pointer; }
-.btn-mic.rek { color: #e33b3b; animation: vnPulse 1s infinite; }
-@keyframes vnPulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
-.vn-bar { display: none; align-items: center; gap: 10px; padding: 8px 10px; background: #fff; border-top: 1px solid var(--line); }
-.vn-bar.on { display: flex; }
-.vn-bar .vn-dot { width: 10px; height: 10px; border-radius: 50%; background: #e33b3b; animation: vnPulse 1s infinite; }
-.vn-bar .vn-time { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 15px; color: var(--txt); }
-.vn-bar .vn-info { font-size: 11.5px; color: var(--sub); flex: 1; }
-.vn-bar .btn { height: 38px; flex-shrink: 0; border-radius: 19px; }
 .btn-attach:active, .btn-emoji:active { opacity: .6; }
 .panel-emoji { display: none; position: absolute; left: 6px; right: 6px; bottom: calc(100% + 6px); background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 6px; box-shadow: 0 10px 28px rgba(16,45,65,.18); max-height: 172px; overflow-y: auto; z-index: 30; }
 .panel-emoji span { display: inline-block; font-size: 22px; line-height: 1; padding: 6px 7px; cursor: pointer; border-radius: 8px; }
@@ -328,7 +319,7 @@ body.chat-aktif { overflow: hidden; height: 100%; }
 #pfWrap { background: var(--av) !important; }
 #pfHuruf { color: var(--accent) !important; }
 
-/* ===== Discover / TV v4.12.0 ===== */
+/* ===== Discover / TV v4.13.0 ===== */
 #pageDiscover.active { display:flex; flex-direction:column; height:100vh; height:100dvh; overflow:hidden; }
 #pageDiscover .dp-wrap { flex:1; overflow-y:auto; padding:12px 12px 24px; -webkit-overflow-scrolling:touch; background:#fff; }
 .dp-player-box { position:sticky; top:0; z-index:5; background:#0b1622; border-radius:14px; overflow:hidden; margin-bottom:12px; }
@@ -345,7 +336,7 @@ body.chat-aktif { overflow: hidden; height: 100%; }
 .dp-hint { font-size:12px; color:#5a6b82; line-height:1.5; margin:4px 2px 0; }
 
 
-/* ===== Tentang v4.12.0 ===== */
+/* ===== Tentang v4.13.0 ===== */
 #pageTentang.active { display:flex; flex-direction:column; height:100vh; height:100dvh; overflow:hidden; }
 #pageTentang .tt-wrap { flex:1; overflow-y:auto; padding:16px 14px 28px; background:#fff; }
 .tt-logo { width:64px; height:64px; border-radius:18px; background:linear-gradient(135deg,#0f8fd8,#0b6ba8); color:#fff; font-size:26px; font-weight:800; display:flex; align-items:center; justify-content:center; margin:6px auto 10px; }
@@ -510,7 +501,7 @@ body.chat-aktif { overflow: hidden; height: 100%; }
         <p style="margin:8px 0 0;font-size:13px">Mode: <span id="setMode"></span></p>
         <div class="panel-refresh">
           <div class="panel-refresh-judul">Versi &amp; pembaruan</div>
-          <div class="panel-refresh-info">Versi web: <b id="setVersi">v4.12.0</b> • Mode: <span id="setModePanel"></span></div>
+          <div class="panel-refresh-info">Versi web: <b id="setVersi">v4.13.0</b> • Mode: <span id="setModePanel"></span></div>
           <div class="panel-refresh-btns">
             <button type="button" onclick="muatUlangSegar()">Muat ulang</button>
             <button type="button" class="sekunder" onclick="bersihkanCache()">Hapus cache</button>
@@ -703,17 +694,10 @@ body.chat-aktif { overflow: hidden; height: 100%; }
     <div class="chat-page-wrap" id="chatBox"></div>
     <div class="chat-input-bar" id="chatInputBarUtama">
       <span class="btn-attach" onclick="pilihFile()" role="button" title="Kirim gambar">📎</span><input type="file" id="inpFile" accept="image/*,video/*,audio/*" style="display:none" onchange="kirimLampiran(this)">
-      <span class="btn-mic" id="btnMicVn" onclick="vnTekan()" role="button" title="Pesan suara">🎤</span>
       <input type="text" placeholder="Masukan pesan..." id="msgInput" onkeydown="if(event.key==='Enter')sendMsg()">
       <span class="btn-emoji" onclick="toggleEmoji()" role="button" title="Emoji">🙂</span><div id="panelEmoji" class="panel-emoji"></div>
       <button class="btn send" onclick="sendMsg()">Kirim</button>
       <button class="btn ping" onclick="sendPing()">PING</button>
-    </div>
-    <div class="vn-bar" id="vnBar">
-      <span class="vn-dot"></span><b class="vn-time" id="vnTimer">00:00</b>
-      <span class="vn-info">Merekam… maks 60 detik</span>
-      <button class="btn" onclick="vnBatal()">Batal</button>
-      <button class="btn send" onclick="vnStop()">Kirim</button>
     </div>
   </div>
 
@@ -729,7 +713,7 @@ body.chat-aktif { overflow: hidden; height: 100%; }
     <div class="tt-wrap">
       <div class="tt-logo">PE</div>
       <div class="tt-nama">Pos-El</div>
-      <div class="tt-ver">Versi web v4.12.0 · Chat + Rubrik + Discover + Pesan suara</div>
+      <div class="tt-ver">Versi web v4.13.0 · Chat + Rubrik + Discover + Pesan suara</div>
 
       <div class="tt-card">
         <b>Apa ini</b>
@@ -741,8 +725,8 @@ body.chat-aktif { overflow: hidden; height: 100%; }
         <ul class="tt-list">
           <li>Chat pribadi &amp; grup dengan PIN</li>
           <li>Rubrik — ruang publik anonim + PING (getar &amp; layar bergoyang)</li>
-          <li>Discover — nonton 193 channel TV publik (HLS), sumber diperbarui v4.12.0</li>
-          <li>Pesan suara (voice note) di chat — tekan 🎤 untuk merekam, lalu Kirim</li>
+          <li>Discover — nonton 193 channel TV publik (HLS), sumber diperbarui v4.13.0</li>
+          <li>Lampiran di chat: gambar, video, dan file audio dari HP</li>
           <li>Umpan cerita &amp; Now Playing</li>
           <li>Mode Cloud Supabase (sinkron antar HP)</li>
         </ul>
@@ -798,7 +782,7 @@ body.chat-aktif { overflow: hidden; height: 100%; }
         <div onclick="storyTeks()"><b>🅣</b>Teks</div>
         <div onclick="storyPilih('foto')"><b>🖼️</b>Foto</div>
         <div onclick="storyPilih('video')"><b>🎬</b>Video</div>
-        <div onclick="storyRekam()"><b>🎙️</b>Suara</div>
+        <div onclick="pilihAudioStory()"><b>🎙️</b>Suara</div>
         <div onclick="storyPilih('musik')"><b>🎵</b>Musik</div>
       </div>
       <div class="st-btns"><button class="st-batal" onclick="tutupStory()">Batal</button></div>
@@ -810,17 +794,6 @@ body.chat-aktif { overflow: hidden; height: 100%; }
         <button class="st-batal" onclick="tutupStory()">Batal</button>
         <button class="st-kirim" onclick="kirimStoryTeks()">Kirim</button>
       </div>
-    </div>
-    <div id="sheetStoryRekam" style="display:none">
-      <div class="rekam-info" id="rekamInfo"><span class="rekam-dot"></span>siap merekam</div>
-      <div class="st-btns">
-        <button class="st-batal" onclick="batalRekam()">Batal</button>
-        <button class="st-kirim" id="btnRekam" onclick="toggleRekam()">Mulai rekam</button>
-      </div>
-      <div id="rekamCadangan" style="display:none;margin-top:10px;text-align:center">
-        <button class="st-batal" style="width:100%" onclick="pilihAudioStory()">Atau pilih file audio dari HP</button>
-      </div>
-      <input type="file" id="inpStoryAudio" accept="audio/*" style="display:none" onchange="storyFileDipilih(this)">
     </div>
   </div>
 </div>
@@ -848,6 +821,7 @@ body.chat-aktif { overflow: hidden; height: 100%; }
   </div>
 </div>
 <input type="file" id="inpStory" style="display:none" onchange="storyFileDipilih(this)">
+<input type="file" id="inpStoryAudio" accept="audio/*" style="display:none" onchange="storyFileDipilih(this)">
 
 <div id="bannerPing">🔔 PING! dari <span id="bannerPingDari"></span></div>
 <audio id="suaraPing">
@@ -2014,7 +1988,6 @@ function bukaStory() {
   $("sheetStoryJudul").textContent = "Buat story";
   $("sheetStoryMenu").style.display = "block";
   $("sheetStoryTeks").style.display = "none";
-  $("sheetStoryRekam").style.display = "none";
 }
 function tutupStory() {
   $("sheetStory").classList.remove("buka");
@@ -2141,68 +2114,13 @@ async function simpanStory(obj) {
 }
 
 /* --- rekam voice note --- */
-function storyRekam() {
-  $("sheetStoryMenu").style.display = "none";
-  $("sheetStoryRekam").style.display = "block";
-  $("sheetStoryJudul").textContent = "Story suara";
-  $("rekamInfo").innerHTML = '<span class="rekam-dot"></span>siap merekam (maks 60 detik)';
-  $("btnRekam").textContent = "Mulai rekam";
-  const cad = $("rekamCadangan"); if (cad) cad.style.display = "none";
-}
-function pesanGalatRekam(e) {
-  const n = (e && e.name) || "";
-  if (n === "NotAllowedError" || n === "SecurityError") return "Izin mikrofon ditolak. Buka Pengaturan HP → Aplikasi → izinkan Mikrofon, lalu muat ulang halaman.";
-  if (n === "NotFoundError" || n === "DevicesNotFoundError") return "Tidak ada mikrofon yang terdeteksi di HP ini.";
-  if (n === "NotReadableError" || /Could not start audio source/i.test((e && e.message) || "")) return "Mikrofon sedang dipakai aplikasi lain (panggilan/voice recorder), atau diblokir sistem. Tutup aplikasi itu, lalu coba lagi.";
-  return (e && e.message) || "Tidak diketahui";
-}
-function tawarkanAudio() {
-  const cad = $("rekamCadangan"); if (cad) cad.style.display = "block";
-}
 function pilihAudioStory() {
   storyTipePilih = "suara";
+  try { $("sheetStoryMenu").style.display = "none"; $("sheetStoryJudul").textContent = "Story suara"; } catch (e) {}
   const inp = $("inpStoryAudio");
+  if (!inp) return;
   inp.value = "";
   inp.click();
-}
-async function toggleRekam() {
-  if (storyRek) { storyRek.stop(); return; }
-  try {
-    let st = null;
-    try { st = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true } }); }
-    catch (e1) { st = await navigator.mediaDevices.getUserMedia({ audio: true }); }
-    storyChunk = [];
-    storyRek = new MediaRecorder(st);
-    storyRek.ondataavailable = (e) => { if (e.data.size) storyChunk.push(e.data); };
-    storyRek.onstop = async () => {
-      st.getTracks().forEach((t) => t.stop());
-      clearTimeout(storyRekTimer);
-      const blob = new Blob(storyChunk, { type: storyRek.mimeType || "audio/webm" });
-      storyRek = null;
-      tutupStory();
-      if (blob.size < 800) return;
-      storyMulaiUnggah();
-      try {
-        const ext = /mp4|m4a|aac/.test(blob.type) ? "m4a" : /ogg/.test(blob.type) ? "ogg" : "webm";
-        const f = new File([blob], "cerita-" + Date.now() + "." + ext, { type: blob.type || "audio/webm" });
-        const url = await unggahStory(f, storySetPersen);
-        await simpanStory({ kind: "suara", media_url: url });
-        storySelesaiUnggah();
-      } catch (e) { storyGagalUnggah(); alert("Gagal unggah suara: " + (e.message || e)); }
-    };
-    storyRek.start();
-    $("btnRekam").textContent = "Stop & kirim";
-    let s = 0;
-    storyRekTimer = setInterval(() => {
-      s++;
-      $("rekamInfo").innerHTML = '<span class="rekam-dot"></span>merekam ' + s + " detik";
-      if (s >= 60) { try { storyRek.stop(); } catch (e) {} }
-    }, 1000);
-  } catch (e) {
-    $("rekamInfo").innerHTML = '<span style="color:#b3261e">Mikrofon tidak bisa dipakai.</span>';
-    tawarkanAudio();
-    alert("Mikrofon tidak bisa dipakai: " + pesanGalatRekam(e) + "\n\nSementara itu, pakai tombol \"pilih file audio\" di bawah.");
-  }
 }
 function batalRekam(diam) {
   clearTimeout(storyRekTimer);
@@ -2705,89 +2623,6 @@ async function tandaiBaca(m) {
   else { const db = dbLokal(); const x = db.messages.find((y) => y.id === m.id); if (x) { x.status = "read"; simpanLokal(db); } }
 }
 
-/* ---------- Pesan suara (voice note) di chat, v4.12.0 ---------- */
-var vnRek = null, vnChunks = [], vnStream = null, vnTimer = null, vnT0 = 0, vnBatalFlag = false;
-function vnUI(on) {
-  var bar = $("chatInputBarUtama"), vn = $("vnBar"), bt = $("btnMicVn");
-  if (bar) bar.style.display = on ? "none" : "flex";
-  if (vn) vn.className = "vn-bar" + (on ? " on" : "");
-  if (bt) bt.classList.toggle("rek", !!on);
-}
-function vnBersih() {
-  clearInterval(vnTimer); vnTimer = null;
-  try { if (vnStream) vnStream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} }); } catch (e) {}
-  vnStream = null; vnRek = null; vnChunks = [];
-  vnUI(false);
-}
-async function vnTekan() {
-  if (vnRek) { vnStop(); return; }
-  if (!chatAktif) { alert("Buka chat dulu."); return; }
-  if (mode !== "cloud" || !sb) { alert("Pesan suara perlu mode Cloud (sudah login)."); return; }
-  try {
-    try { vnStream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true } }); }
-    catch (e1) { vnStream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
-  } catch (e) {
-    alert("Tidak bisa memakai mikrofon.\n" + pesanGalatRekam(e));
-    return;
-  }
-  var mime = "";
-  try {
-    if (window.MediaRecorder && MediaRecorder.isTypeSupported("audio/webm;codecs=opus")) mime = "audio/webm;codecs=opus";
-    else if (window.MediaRecorder && MediaRecorder.isTypeSupported("audio/mp4")) mime = "audio/mp4";
-  } catch (e) {}
-  vnChunks = []; vnBatalFlag = false;
-  try { vnRek = mime ? new MediaRecorder(vnStream, { mimeType: mime }) : new MediaRecorder(vnStream); }
-  catch (e) { alert("Perekam suara tidak didukung di perangkat ini."); vnBersih(); return; }
-  vnRek.ondataavailable = function (e) { if (e.data && e.data.size) vnChunks.push(e.data); };
-  vnRek.onstop = async function () {
-    var tipe = (vnRek && vnRek.mimeType) || "audio/webm";
-    var blob = new Blob(vnChunks, { type: tipe });
-    var batal = vnBatalFlag;
-    vnBersih();
-    if (batal) return;
-    if (blob.size < 1200) { alert("Rekaman terlalu pendek. Coba lagi."); return; }
-    await vnKirim(blob);
-  };
-  try { vnRek.start(); } catch (e) { alert("Gagal mulai merekam."); vnBersih(); return; }
-  vnUI(true);
-  vnT0 = Date.now();
-  if ($("vnTimer")) $("vnTimer").textContent = "00:00";
-  clearInterval(vnTimer);
-  vnTimer = setInterval(function () {
-    var sek = Math.floor((Date.now() - vnT0) / 1000);
-    var el = $("vnTimer");
-    if (el) el.textContent = ("0" + Math.floor(sek / 60)).slice(-2) + ":" + ("0" + (sek % 60)).slice(-2);
-    if (sek >= 60) vnStop();
-  }, 250);
-}
-function vnStop() {
-  if (vnRek && vnRek.state !== "inactive") { vnBatalFlag = false; try { vnRek.stop(); } catch (e) { vnBersih(); } }
-}
-function vnBatal() {
-  if (vnRek && vnRek.state !== "inactive") { vnBatalFlag = true; try { vnRek.stop(); } catch (e) { vnBersih(); } }
-  else vnBersih();
-}
-async function vnKirim(blob) {
-  var ext = /mp4|m4a|aac/.test(blob.type) ? "m4a" : (/ogg/.test(blob.type) ? "ogg" : "webm");
-  var path = ((me && me.id) ? me.id : "umum") + "/vn-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7) + "." + ext;
-  var tmp = document.createElement("div");
-  tmp.className = "msg out";
-  tmp.innerHTML = '<div class="msg-bubble">Mengunggah pesan suara…</div>';
-  var box = $("chatBox");
-  if (box) { box.appendChild(tmp); box.scrollTop = box.scrollHeight; }
-  try {
-    var r = await sb.storage.from("posel-media").upload(path, blob, { contentType: blob.type || "audio/webm", upsert: false });
-    if (r.error) throw r.error;
-    var pub = sb.storage.from("posel-media").getPublicUrl(path);
-    var url = pub && pub.data ? pub.data.publicUrl : "";
-    if (!url) throw new Error("URL file tidak didapat.");
-    await kirimKeBackend("text", "[AUD]" + url + "|Pesan suara");
-  } catch (e) {
-    alert("Gagal mengirim pesan suara: " + (e.message || e) + "\n\nPastikan bucket posel-media sudah ada (SQL v4.2).");
-  } finally {
-    try { tmp.remove(); } catch (e) {}
-  }
-}
 function sendMsg() {
   const teks = $("msgInput").value.trim();
   if (!teks || !chatAktif) return;
@@ -3101,7 +2936,6 @@ window.pindahTab = pindahTab; window.openChat = openChat; window.closeChat = clo
 window.gantiHalaman = gantiHalaman; window.daftar = daftar; window.masuk = masuk; window.lupaPass = lupaPass;
 window.tampilInfoPosEl = tampilInfoPosEl; window.tampilSyarat = tampilSyarat; window.tabBawah = tabBawah;
 window.keluarGrup = keluarGrup;
-window.vnTekan = vnTekan; window.vnStop = vnStop; window.vnBatal = vnBatal;
 window.sendMsg = sendMsg; window.sendPing = sendPing; window.tambahTeman = tambahTeman;
 window.pasangApp = pasangApp; window.aturPingLatar = aturPingLatar; window.tesNada = tesNada;
 window.bagikanApp = bagikanApp; window.bagikanThreads = bagikanThreads; window.bagikanWA = bagikanWA;
@@ -3111,7 +2945,7 @@ window.jawabUndangan = jawabUndangan; window.simpanStatus = simpanStatus; window
 window.broadcastPrompt = broadcastPrompt; window.salinPin = salinPin; window.tesPing = tesPing;
 window.keluarAkun = keluarAkun; window.kirimKeBackend = kirimKeBackend; window.kirimMediaBesar = kirimMediaBesar;
 window.bukaMenuChat = bukaMenuChat;
-window.bersihkanCache = bersihkanCache; window.muatUlangSegar = muatUlangSegar; window.mulaiBalasStory = mulaiBalasStory; window.kirimBalasStory = kirimBalasStory; window.tutupKetikStory = tutupKetikStory; window.pilihAudioStory = pilihAudioStory; window.bukaStory = bukaStory; window.tutupStory = tutupStory; window.storyTeks = storyTeks; window.storyPilih = storyPilih; window.storyRekam = storyRekam; window.toggleRekam = toggleRekam; window.batalRekam = batalRekam; window.kirimStoryTeks = kirimStoryTeks; window.storyFileDipilih = storyFileDipilih; window.pilihWarnaStory = pilihWarnaStory; window.bukaStoryUser = bukaStoryUser; window.tutupViewer = tutupViewer; window.storyNext = storyNext; window.hapusStoryIni = hapusStoryIni; window.storyPrev = storyPrev; window.balasStory = balasStory; window.sukaStory = sukaStory; window.bukaDrawer = bukaDrawer; window.tutupDrawer = tutupDrawer; window.bukaCari = bukaCari; window.drawerKe = drawerKe; window.menuChatAktif = menuChatAktif; window.bukaProfil = bukaProfil; window.pfModeEdit = pfModeEdit; window.pfModeLihat = pfModeLihat; window.tutupProfil = tutupProfil; window.simpanProfil = simpanProfil; window.tutupMenuChat = tutupMenuChat; window.cmEdit = cmEdit; window.cmHapus = cmHapus; window.bukaReset = bukaReset; window.tutupReset = tutupReset; window.kirimReset = kirimReset; window.salinKode = salinKode; window.tutupKode = tutupKode; window.kodeBaruAkun = kodeBaruAkun;
+window.bersihkanCache = bersihkanCache; window.muatUlangSegar = muatUlangSegar; window.mulaiBalasStory = mulaiBalasStory; window.kirimBalasStory = kirimBalasStory; window.tutupKetikStory = tutupKetikStory; window.pilihAudioStory = pilihAudioStory; window.bukaStory = bukaStory; window.tutupStory = tutupStory; window.storyTeks = storyTeks; window.storyPilih = storyPilih; window.batalRekam = batalRekam; window.kirimStoryTeks = kirimStoryTeks; window.storyFileDipilih = storyFileDipilih; window.pilihWarnaStory = pilihWarnaStory; window.bukaStoryUser = bukaStoryUser; window.tutupViewer = tutupViewer; window.storyNext = storyNext; window.hapusStoryIni = hapusStoryIni; window.storyPrev = storyPrev; window.balasStory = balasStory; window.sukaStory = sukaStory; window.bukaDrawer = bukaDrawer; window.tutupDrawer = tutupDrawer; window.bukaCari = bukaCari; window.drawerKe = drawerKe; window.menuChatAktif = menuChatAktif; window.bukaProfil = bukaProfil; window.pfModeEdit = pfModeEdit; window.pfModeLihat = pfModeLihat; window.tutupProfil = tutupProfil; window.simpanProfil = simpanProfil; window.tutupMenuChat = tutupMenuChat; window.cmEdit = cmEdit; window.cmHapus = cmHapus; window.bukaReset = bukaReset; window.tutupReset = tutupReset; window.kirimReset = kirimReset; window.salinKode = salinKode; window.tutupKode = tutupKode; window.kodeBaruAkun = kodeBaruAkun;
 $("btnSimpanKey").onclick = async () => {
   const k = $("inAnonKey").value.trim();
   if (!k) { pesanAuth("Tempel anon key dulu."); return; }
@@ -3474,7 +3308,7 @@ window.bukaRubrik = bukaRubrik; window.tutupRubrik = tutupRubrik; window.kirimRu
 //# sourceMappingURL=hls.min.js.map
 </script>
 <script>
-/* ===== Discover / TV v4.12.0 ===== */
+/* ===== Discover / TV v4.13.0 ===== */
 var DP_CH_EXTRA = [
   {"n": "RCTI", "u": "", "c": "Indonesia", "q": "1"},
   {"n": "RCTI", "u": "", "c": "Indonesia", "q": "1|2"},
