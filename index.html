@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v4.11.2 · tema BBMe + Rubrik -->
+<!-- v4.12.0 · tema BBMe + Rubrik -->
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -237,7 +237,7 @@ body.chat-aktif { overflow: hidden; height: 100%; }
 .chat-input-bar { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: #fff; border-top: 1px solid var(--line); }
 .chat-input-bar input { flex: 1; padding: 11px 14px; border-radius: 20px; border: 1px solid transparent; font-size: 15px; outline: none; min-width: 0; background: var(--field); color: var(--txt); }
 .chat-input-bar input:focus { background: #fff; border-color: #bfe3f2; }
-.btn-attach, .btn-emoji { width: 34px; height: 42px; color: var(--accent); font-size: 19px; display: grid; place-items: center; flex-shrink: 0; }
+.btn-attach, .btn-emoji, .btn-mic { width: 34px; height: 42px; color: var(--accent); font-size: 19px; display: grid; place-items: center; flex-shrink: 0; }
 .chat-input-bar .btn { height: 42px; flex-shrink: 0; border-radius: 21px; }
 
 /* ========== TAB BAWAH ========== */
@@ -262,7 +262,15 @@ body.chat-aktif { overflow: hidden; height: 100%; }
 .pass-eye { position: absolute; right: 9px; top: 50%; transform: translateY(-50%); font-size: 11.5px; font-weight: 700; letter-spacing: .3px; color: var(--accent); text-transform: uppercase; cursor: pointer; padding: 9px 5px; user-select: none; -webkit-user-select: none; }
 .pass-eye:active { color: var(--accent-dk); }
 .chat-input-bar { position: relative; }
-.btn-attach, .btn-emoji { cursor: pointer; }
+.btn-attach, .btn-emoji, .btn-mic { cursor: pointer; }
+.btn-mic.rek { color: #e33b3b; animation: vnPulse 1s infinite; }
+@keyframes vnPulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+.vn-bar { display: none; align-items: center; gap: 10px; padding: 8px 10px; background: #fff; border-top: 1px solid var(--line); }
+.vn-bar.on { display: flex; }
+.vn-bar .vn-dot { width: 10px; height: 10px; border-radius: 50%; background: #e33b3b; animation: vnPulse 1s infinite; }
+.vn-bar .vn-time { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 15px; color: var(--txt); }
+.vn-bar .vn-info { font-size: 11.5px; color: var(--sub); flex: 1; }
+.vn-bar .btn { height: 38px; flex-shrink: 0; border-radius: 19px; }
 .btn-attach:active, .btn-emoji:active { opacity: .6; }
 .panel-emoji { display: none; position: absolute; left: 6px; right: 6px; bottom: calc(100% + 6px); background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 6px; box-shadow: 0 10px 28px rgba(16,45,65,.18); max-height: 172px; overflow-y: auto; z-index: 30; }
 .panel-emoji span { display: inline-block; font-size: 22px; line-height: 1; padding: 6px 7px; cursor: pointer; border-radius: 8px; }
@@ -320,7 +328,7 @@ body.chat-aktif { overflow: hidden; height: 100%; }
 #pfWrap { background: var(--av) !important; }
 #pfHuruf { color: var(--accent) !important; }
 
-/* ===== Discover / TV v4.11.2 ===== */
+/* ===== Discover / TV v4.12.0 ===== */
 #pageDiscover.active { display:flex; flex-direction:column; height:100vh; height:100dvh; overflow:hidden; }
 #pageDiscover .dp-wrap { flex:1; overflow-y:auto; padding:12px 12px 24px; -webkit-overflow-scrolling:touch; background:#fff; }
 .dp-player-box { position:sticky; top:0; z-index:5; background:#0b1622; border-radius:14px; overflow:hidden; margin-bottom:12px; }
@@ -337,7 +345,7 @@ body.chat-aktif { overflow: hidden; height: 100%; }
 .dp-hint { font-size:12px; color:#5a6b82; line-height:1.5; margin:4px 2px 0; }
 
 
-/* ===== Tentang v4.11.2 ===== */
+/* ===== Tentang v4.12.0 ===== */
 #pageTentang.active { display:flex; flex-direction:column; height:100vh; height:100dvh; overflow:hidden; }
 #pageTentang .tt-wrap { flex:1; overflow-y:auto; padding:16px 14px 28px; background:#fff; }
 .tt-logo { width:64px; height:64px; border-radius:18px; background:linear-gradient(135deg,#0f8fd8,#0b6ba8); color:#fff; font-size:26px; font-weight:800; display:flex; align-items:center; justify-content:center; margin:6px auto 10px; }
@@ -350,41 +358,6 @@ body.chat-aktif { overflow: hidden; height: 100%; }
 .tt-link { display:block; text-align:center; font-size:12.5px; color:#0b6ba8; text-decoration:none; margin:10px 0 0; }
 
 
-/* ===== Panggilan suara & video (v4.11.2) ===== */
-#callLayer{position:fixed;inset:0;z-index:9000;background:#0b141a;display:none;flex-direction:column;color:#fff}
-#callLayer.on{display:flex}
-#callTop{display:flex;align-items:center;gap:8px;padding:12px 14px;background:rgba(0,0,0,.35);flex:0 0 auto}
-#callTop b{font-size:15px}
-#callInfo{font-size:12px;opacity:.8}
-#callTimer{font-variant-numeric:tabular-nums;font-size:13px;opacity:.85;margin-left:auto}
-#callTiles{position:relative;flex:1;display:grid;grid-template-columns:1fr;gap:6px;padding:6px;overflow:auto;align-content:center;min-height:0}
-#callTiles.multi{grid-template-columns:1fr 1fr}
-.call-tile{position:relative;background:#101b22;border-radius:12px;overflow:hidden;min-height:110px}
-.call-tile video{width:100%;height:100%;object-fit:cover;display:block}
-.call-tile .ct-nm{position:absolute;left:8px;bottom:6px;font-size:12px;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:10px}
-#callLokal{position:absolute;right:12px;bottom:92px;width:98px;height:140px;object-fit:cover;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:#000;z-index:3}
-#callBar{display:flex;gap:14px;justify-content:center;padding:14px 10px calc(16px + env(safe-area-inset-bottom));background:rgba(0,0,0,.35);flex:0 0 auto}
-.cbtn{width:52px;height:52px;border-radius:50%;border:0;background:#22323b;color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center}
-.cbtn.off{background:#5a3a3a}
-.cbtn.end{background:#e33b3b}
-#callRing{position:fixed;left:10px;right:10px;bottom:18px;z-index:9100;display:none;background:#12242c;border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:12px;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-#callRing.on{display:block}
-#callRing .cr-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-#callRing .cr-ava{width:40px;height:40px;border-radius:50%;background:#1f6feb;display:flex;align-items:center;justify-content:center;font-weight:700}
-#callRing .cr-sub{font-size:12px;opacity:.8}
-#callRing .cr-act{display:flex;gap:8px}
-#callRing button{flex:1;padding:11px;border-radius:10px;border:0;font-weight:600;font-size:14px}
-#crTolak{background:#3a4a54;color:#fff}
-#crTerima{background:#20b15a;color:#fff}
-/* v4.11.2: panel galat kamera/mikrofon */
-#callErr{display:none;margin:8px 12px 0;padding:12px;background:#2a1a1c;border:1px solid #6c3b3f;border-radius:12px;font-size:12.5px;line-height:1.45;flex:0 0 auto;max-height:50vh;overflow:auto}
-#callErr.on{display:block}
-#callErr b{display:block;font-size:13.5px;margin-bottom:6px;color:#ffb0b0}
-#callErr .ce-diag{margin-top:8px;font-size:10.5px;opacity:.65;word-break:break-word;font-family:ui-monospace,monospace}
-#callErr .ce-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-#callErr .ce-act button{flex:1 1 44%;min-width:110px;padding:9px;border-radius:9px;border:0;font-weight:600;font-size:13px}
-#ceRetry{background:#20b15a;color:#fff}
-#ceClose{background:#3a4a54;color:#fff}
 </style>
 </head>
 <body>
@@ -537,7 +510,7 @@ body.chat-aktif { overflow: hidden; height: 100%; }
         <p style="margin:8px 0 0;font-size:13px">Mode: <span id="setMode"></span></p>
         <div class="panel-refresh">
           <div class="panel-refresh-judul">Versi &amp; pembaruan</div>
-          <div class="panel-refresh-info">Versi web: <b id="setVersi">v4.11.2</b> • Mode: <span id="setModePanel"></span></div>
+          <div class="panel-refresh-info">Versi web: <b id="setVersi">v4.12.0</b> • Mode: <span id="setModePanel"></span></div>
           <div class="panel-refresh-btns">
             <button type="button" onclick="muatUlangSegar()">Muat ulang</button>
             <button type="button" class="sekunder" onclick="bersihkanCache()">Hapus cache</button>
@@ -725,16 +698,22 @@ body.chat-aktif { overflow: hidden; height: 100%; }
       <span class="header-icon" onclick="closeChat()">←</span>
       <div class="header-title"><span id="chatName">Teman A</span><span id="chatNp" class="chat-np"></span></div>
       <span id="btnKeluarGrup" class="header-icon" onclick="keluarGrup()" style="display:none" title="Keluar grup">⏏</span>
-      <span class="header-icon" onclick="mulaiPanggilan('audio')" title="Panggilan suara">📞</span><span class="header-icon" onclick="mulaiPanggilan('video')" title="Panggilan video">📹</span>
       <span class="header-icon" onclick="menuChatAktif()" title="Menu chat">⋯</span>
     </div>
     <div class="chat-page-wrap" id="chatBox"></div>
-    <div class="chat-input-bar">
+    <div class="chat-input-bar" id="chatInputBarUtama">
       <span class="btn-attach" onclick="pilihFile()" role="button" title="Kirim gambar">📎</span><input type="file" id="inpFile" accept="image/*,video/*,audio/*" style="display:none" onchange="kirimLampiran(this)">
+      <span class="btn-mic" id="btnMicVn" onclick="vnTekan()" role="button" title="Pesan suara">🎤</span>
       <input type="text" placeholder="Masukan pesan..." id="msgInput" onkeydown="if(event.key==='Enter')sendMsg()">
       <span class="btn-emoji" onclick="toggleEmoji()" role="button" title="Emoji">🙂</span><div id="panelEmoji" class="panel-emoji"></div>
       <button class="btn send" onclick="sendMsg()">Kirim</button>
       <button class="btn ping" onclick="sendPing()">PING</button>
+    </div>
+    <div class="vn-bar" id="vnBar">
+      <span class="vn-dot"></span><b class="vn-time" id="vnTimer">00:00</b>
+      <span class="vn-info">Merekam… maks 60 detik</span>
+      <button class="btn" onclick="vnBatal()">Batal</button>
+      <button class="btn send" onclick="vnStop()">Kirim</button>
     </div>
   </div>
 
@@ -750,7 +729,7 @@ body.chat-aktif { overflow: hidden; height: 100%; }
     <div class="tt-wrap">
       <div class="tt-logo">PE</div>
       <div class="tt-nama">Pos-El</div>
-      <div class="tt-ver">Versi web v4.11.2 · Chat + Rubrik + Discover + Panggilan</div>
+      <div class="tt-ver">Versi web v4.12.0 · Chat + Rubrik + Discover + Pesan suara</div>
 
       <div class="tt-card">
         <b>Apa ini</b>
@@ -762,8 +741,8 @@ body.chat-aktif { overflow: hidden; height: 100%; }
         <ul class="tt-list">
           <li>Chat pribadi &amp; grup dengan PIN</li>
           <li>Rubrik — ruang publik anonim + PING (getar &amp; layar bergoyang)</li>
-          <li>Discover — nonton 193 channel TV publik (HLS), sumber diperbarui v4.11.2</li>
-          <li>Panggilan suara &amp; video (1-on-1 dan grup 3–4 orang, lewat WebRTC) — v4.11.2: izin kamera/mikrofon diminta sejak app dibuka, ada panel diagnosa + tombol Coba lagi / Buka Izin</li>
+          <li>Discover — nonton 193 channel TV publik (HLS), sumber diperbarui v4.12.0</li>
+          <li>Pesan suara (voice note) di chat — tekan 🎤 untuk merekam, lalu Kirim</li>
           <li>Umpan cerita &amp; Now Playing</li>
           <li>Mode Cloud Supabase (sinkron antar HP)</li>
         </ul>
@@ -2725,6 +2704,90 @@ async function tandaiBaca(m) {
   if (mode === "cloud") await sb.from("posel_messages").update({ status: "read" }).eq("id", m.id);
   else { const db = dbLokal(); const x = db.messages.find((y) => y.id === m.id); if (x) { x.status = "read"; simpanLokal(db); } }
 }
+
+/* ---------- Pesan suara (voice note) di chat, v4.12.0 ---------- */
+var vnRek = null, vnChunks = [], vnStream = null, vnTimer = null, vnT0 = 0, vnBatalFlag = false;
+function vnUI(on) {
+  var bar = $("chatInputBarUtama"), vn = $("vnBar"), bt = $("btnMicVn");
+  if (bar) bar.style.display = on ? "none" : "flex";
+  if (vn) vn.className = "vn-bar" + (on ? " on" : "");
+  if (bt) bt.classList.toggle("rek", !!on);
+}
+function vnBersih() {
+  clearInterval(vnTimer); vnTimer = null;
+  try { if (vnStream) vnStream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} }); } catch (e) {}
+  vnStream = null; vnRek = null; vnChunks = [];
+  vnUI(false);
+}
+async function vnTekan() {
+  if (vnRek) { vnStop(); return; }
+  if (!chatAktif) { alert("Buka chat dulu."); return; }
+  if (mode !== "cloud" || !sb) { alert("Pesan suara perlu mode Cloud (sudah login)."); return; }
+  try {
+    try { vnStream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true } }); }
+    catch (e1) { vnStream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+  } catch (e) {
+    alert("Tidak bisa memakai mikrofon.\n" + pesanGalatRekam(e));
+    return;
+  }
+  var mime = "";
+  try {
+    if (window.MediaRecorder && MediaRecorder.isTypeSupported("audio/webm;codecs=opus")) mime = "audio/webm;codecs=opus";
+    else if (window.MediaRecorder && MediaRecorder.isTypeSupported("audio/mp4")) mime = "audio/mp4";
+  } catch (e) {}
+  vnChunks = []; vnBatalFlag = false;
+  try { vnRek = mime ? new MediaRecorder(vnStream, { mimeType: mime }) : new MediaRecorder(vnStream); }
+  catch (e) { alert("Perekam suara tidak didukung di perangkat ini."); vnBersih(); return; }
+  vnRek.ondataavailable = function (e) { if (e.data && e.data.size) vnChunks.push(e.data); };
+  vnRek.onstop = async function () {
+    var tipe = (vnRek && vnRek.mimeType) || "audio/webm";
+    var blob = new Blob(vnChunks, { type: tipe });
+    var batal = vnBatalFlag;
+    vnBersih();
+    if (batal) return;
+    if (blob.size < 1200) { alert("Rekaman terlalu pendek. Coba lagi."); return; }
+    await vnKirim(blob);
+  };
+  try { vnRek.start(); } catch (e) { alert("Gagal mulai merekam."); vnBersih(); return; }
+  vnUI(true);
+  vnT0 = Date.now();
+  if ($("vnTimer")) $("vnTimer").textContent = "00:00";
+  clearInterval(vnTimer);
+  vnTimer = setInterval(function () {
+    var sek = Math.floor((Date.now() - vnT0) / 1000);
+    var el = $("vnTimer");
+    if (el) el.textContent = ("0" + Math.floor(sek / 60)).slice(-2) + ":" + ("0" + (sek % 60)).slice(-2);
+    if (sek >= 60) vnStop();
+  }, 250);
+}
+function vnStop() {
+  if (vnRek && vnRek.state !== "inactive") { vnBatalFlag = false; try { vnRek.stop(); } catch (e) { vnBersih(); } }
+}
+function vnBatal() {
+  if (vnRek && vnRek.state !== "inactive") { vnBatalFlag = true; try { vnRek.stop(); } catch (e) { vnBersih(); } }
+  else vnBersih();
+}
+async function vnKirim(blob) {
+  var ext = /mp4|m4a|aac/.test(blob.type) ? "m4a" : (/ogg/.test(blob.type) ? "ogg" : "webm");
+  var path = ((me && me.id) ? me.id : "umum") + "/vn-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7) + "." + ext;
+  var tmp = document.createElement("div");
+  tmp.className = "msg out";
+  tmp.innerHTML = '<div class="msg-bubble">Mengunggah pesan suara…</div>';
+  var box = $("chatBox");
+  if (box) { box.appendChild(tmp); box.scrollTop = box.scrollHeight; }
+  try {
+    var r = await sb.storage.from("posel-media").upload(path, blob, { contentType: blob.type || "audio/webm", upsert: false });
+    if (r.error) throw r.error;
+    var pub = sb.storage.from("posel-media").getPublicUrl(path);
+    var url = pub && pub.data ? pub.data.publicUrl : "";
+    if (!url) throw new Error("URL file tidak didapat.");
+    await kirimKeBackend("text", "[AUD]" + url + "|Pesan suara");
+  } catch (e) {
+    alert("Gagal mengirim pesan suara: " + (e.message || e) + "\n\nPastikan bucket posel-media sudah ada (SQL v4.2).");
+  } finally {
+    try { tmp.remove(); } catch (e) {}
+  }
+}
 function sendMsg() {
   const teks = $("msgInput").value.trim();
   if (!teks || !chatAktif) return;
@@ -2980,454 +3043,6 @@ function salinLinkApp() { salinKe(LINK_APP, "Link disalin: " + LINK_APP); }
 function salinPin() { try { navigator.clipboard.writeText(me.pin); alert("PIN disalin: " + me.pin); } catch { prompt("Salin PIN:", me.pin); } }
 function tesPing() { tampilPing(me.display_name + " (tes)"); }
 
-/* ================= Panggilan suara & video (WebRTC, v4.11.2) ================= */
-var ICE_SERVERS = [
-  { urls: "stun:stun.l.google.com:19302" },
-  { urls: "stun:stun1.l.google.com:19302" },
-  { urls: "turn:openrelay.metered.ca:80", username: "openrelayproject", credential: "openrelayproject" },
-  { urls: "turn:openrelay.metered.ca:443", username: "openrelayproject", credential: "openrelayproject" },
-  { urls: "turn:openrelay.metered.ca:443?transport=tcp", username: "openrelayproject", credential: "openrelayproject" }
-];
-var PCALL = { aktif: false, room: "", jenis: "video", lokal: null, pcs: {}, cand: {}, nama: {}, mic: true, cam: true, t0: 0, timer: null, chan: null, ring: null, dering: null, deringTimer: null };
-
-function kunciRuang() {
-  if (!chatAktif) return "";
-  return chatAktif.kind === "dm" ? "dm:" + [me.id, chatAktif.peerId].sort().join("_") : "g:" + chatAktif.id;
-}
-function namaRuangPanggilan() { return chatAktif ? chatAktif.nama : "Teman"; }
-function kirimSig(o) { try { if (PCALL.chan) PCALL.chan.send({ type: "broadcast", event: "sig", payload: o }); } catch (e) {} }
-function kirimRing(o) { try { if (PCALL.ring) PCALL.ring.send({ type: "broadcast", event: "sig", payload: o }); } catch (e) {} }
-
-function langgananDering() {
-  if (!sb) return;
-  try { if (PCALL.ring) sb.removeChannel(PCALL.ring); } catch (e) {}
-  PCALL.ring = sb.channel("posel-ring", { config: { broadcast: { self: false } } })
-    .on("broadcast", { event: "sig" }, function (p) { try { terimaRing(p.payload); } catch (e) {} })
-    .subscribe();
-}
-
-function terimaRing(m) {
-  if (!m || !m.t || !me) return;
-  if (m.from === me.id) return;
-  if (m.t === "ring") {
-    var untukSaya = (m.to && m.to === me.id) || (m.gid && grupSaya.some(function (g) { return g.id === m.gid; }));
-    if (!untukSaya) return;
-    if (PCALL.aktif) { kirimRing({ t: "sibuk", to: m.from, from: me.id, room: m.room }); return; }
-    if (PCALL.dering) return;
-    PCALL.dering = { room: m.room, from: m.from, nama: m.nama || "Teman", jenis: m.jenis || "video", gid: m.gid || "" };
-    $("crNama").textContent = PCALL.dering.nama;
-    $("crSub").textContent = (PCALL.dering.jenis === "video" ? "Panggilan video" : "Panggilan suara") + (m.gid ? " grup" : "") + "…";
-    $("crAva").textContent = (PCALL.dering.nama || "T").trim().charAt(0).toUpperCase();
-    $("callRing").classList.add("on");
-    try { bunyi("pesan"); } catch (e) {}
-    try { if (navigator.vibrate) navigator.vibrate([300, 200, 300]); } catch (e) {}
-    clearTimeout(PCALL.deringTimer);
-    PCALL.deringTimer = setTimeout(function () { tolakDering(true); }, 45000);
-  } else if (m.t === "batal") {
-    if (PCALL.dering && PCALL.dering.from === m.from) tutupDeringUI();
-    if (PCALL.aktif && Object.keys(PCALL.pcs).length === 0 && m.room === PCALL.room) {
-      $("callInfo").textContent = "Tidak dijawab";
-      setTimeout(function () { akhiriPanggilan(false); }, 1500);
-    }
-  } else if (m.t === "sibuk") {
-    if (PCALL.aktif && m.room === PCALL.room) {
-      $("callInfo").textContent = "Sedang dalam panggilan lain";
-      setTimeout(function () { akhiriPanggilan(false); }, 1500);
-    }
-  }
-}
-
-function tutupDeringUI() { clearTimeout(PCALL.deringTimer); PCALL.dering = null; var r = $("callRing"); if (r) r.classList.remove("on"); }
-function tolakDering(diam) {
-  var d = PCALL.dering;
-  if (d) kirimRing({ t: "batal", to: d.from, from: me.id, room: d.room });
-  tutupDeringUI();
-}
-
-async function terimaDering() {
-  var d = PCALL.dering;
-  if (!d) return;
-  tutupDeringUI();
-  try {
-    if (d.gid) {
-      var g = grupSaya.find(function (x) { return x.id === d.gid; });
-      if (g) openChat("group", g.id, g.name);
-    } else {
-      openChat("dm", d.from, d.nama);
-    }
-  } catch (e) {}
-  if (!chatAktif) { alert("Ruang chat tidak ditemukan."); return; }
-  mulaiPanggilan(d.jenis, { terima: true });
-}
-
-/* ---------- ambil kamera/mikrofon (v4.11.2: bertingkat + diagnosa) ---------- */
-function pesanGalatMedia(e) {
-  var n = (e && e.name) || "", s = (e && e.message) || "";
-  if (n === "NotAllowedError" || n === "SecurityError" || /permission|not allowed|denied/i.test(s))
-    return "Izin belum diberikan. Di APK: saat dialog muncul pilih Izinkan. Kalau tidak muncul: Pengaturan HP → Aplikasi → Pos-El → Izin → izinkan Kamera dan Mikrofon. Di browser: ketuk ikon gembok di bilah alamat → Izin → Kamera & Mikrofon → Izinkan, lalu muat ulang.";
-  if (n === "NotFoundError" || n === "DevicesNotFoundError" || /not found/i.test(s))
-    return "Kamera/mikrofon tidak terdeteksi di perangkat ini.";
-  if (n === "NotReadableError" || /could not start|track start|source/i.test(s))
-    return "Mikrofon/kamera gagal dinyalakan. Biasanya karena salah satu hal ini:\n1. Masih dipakai aplikasi lain (panggilan lain, perekam suara, app TV/radio). Tutup aplikasi itu.\n2. Tombol pembatas mikrofon di HP sedang aktif (panel notifikasi ada ikon mikrofon dicoret, atau Pengaturan → Privasi → Mikrofon). Matikan.\n3. Izin sudah diingat sebagai ditolak. Buka Pengaturan → Aplikasi → Pos-El → Izin → Mikrofon & Kamera → izinkan.\nSetelah itu tekan Coba lagi.";
-  if (n === "OverconstrainedError") return "Kamera tidak mendukung setelan yang diminta.";
-  if (n === "NotSupportedError") return s;
-  return s || "Tidak diketahui";
-}
-async function diagMedia() {
-  var out = [];
-  try {
-    if (window.PosElNative && typeof window.PosElNative.izinMedia === "function") {
-      try { out.push("apk:" + window.PosElNative.izinMedia()); } catch (e) {}
-    }
-  } catch (e) {}
-  try {
-    if (window.PosElNative && typeof window.PosElNative.micTes === "function") {
-      try { out.push("micHW:" + window.PosElNative.micTes()); } catch (e) { out.push("micHW:?"); }
-    }
-  } catch (e) {}
-  try {
-    if (window.PosElNative && typeof window.PosElNative.versiWebView === "function") {
-      try { out.push("wv:" + window.PosElNative.versiWebView()); } catch (e) {}
-    }
-  } catch (e) {}
-  try {
-    if (navigator.permissions && navigator.permissions.query) {
-      for (var i = 0; i < 2; i++) {
-        var nm = i ? "camera" : "microphone";
-        try { var st = await navigator.permissions.query({ name: nm }); out.push(nm + ":" + st.state); } catch (e) { out.push(nm + ":?"); }
-      }
-    }
-  } catch (e) {}
-  try {
-    var ds = await navigator.mediaDevices.enumerateDevices();
-    var am = 0, vm = 0;
-    ds.forEach(function (d) { if (d.kind === "audioinput") am++; if (d.kind === "videoinput") vm++; });
-    out.push("mic:" + am + " cam:" + vm);
-  } catch (e) {}
-  out.push("secure:" + (window.isSecureContext ? "ya" : "tidak"));
-  return out.join(" · ");
-}
-function sembunyikanGalatMedia() {
-  var el = $("callErr"); if (el) el.classList.remove("on");
-}
-function bukaDiChrome() {
-  try {
-    if (window.PosElNative && typeof window.PosElNative.bukaLink === "function")
-      window.PosElNative.bukaLink("https://tulus-kn.github.io/Pos-El/?c=1");
-  } catch (e) {}
-}
-function bukaIzinMedia() {
-  try {
-    if (window.PosElNative && typeof window.PosElNative.bukaIzinApp === "function") window.PosElNative.bukaIzinApp();
-  } catch (e) {}
-}
-async function tampilGalatMedia(e) {
-  var el = $("callErr"); if (!el) return;
-  var jenis = PCALL.jenis === "video" ? "Kamera & mikrofon" : "Mikrofon";
-  $("ceJudul").textContent = jenis + " tidak bisa dipakai";
-  $("cePesan").textContent = pesanGalatMedia(e);
-  try {
-    if (window.PosElNative && typeof window.PosElNative.bukaIzinApp === "function") $("ceIzin").style.display = "";
-    if (window.PosElNative && typeof window.PosElNative.bukaLink === "function") $("ceChrome").style.display = "";
-  } catch (x) {}
-  $("ceDiag").textContent = "kode: " + ((e && e.name) || "-") + " | " + ((e && e.message) || "-") + "\n" + (await diagMedia());
-  el.classList.add("on");
-  var lok0 = $("callLokal"); if (lok0) lok0.style.display = "none";
-  PCALL.galat = true;
-  if ($("callInfo")) $("callInfo").textContent = "Butuh izin";
-}
-async function ambilMedia() {
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-    var er = new Error("Perangkat tidak mendukung panggilan. Buka lewat APK atau HTTPS.");
-    er.name = "NotSupportedError";
-    throw er;
-  }
-  var ma = { echoCancellation: true, noiseSuppression: true, autoGainControl: true };
-  var polos = { echoCancellation: false, noiseSuppression: false, autoGainControl: false };
-  var daftar = PCALL.jenis === "video"
-    ? [
-        { audio: ma, video: { width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 24 }, facingMode: "user" } },
-        { audio: ma, video: true },
-        { audio: polos, video: true },
-        { audio: polos, video: false },
-        { audio: true, video: false }
-      ]
-    : [{ audio: ma, video: false }, { audio: polos, video: false }, { audio: true, video: false }];
-  var galat = null;
-  for (var i = 0; i < daftar.length; i++) {
-    for (var ulang = 0; ulang < 2; ulang++) {
-      try {
-        PCALL.lokal = await navigator.mediaDevices.getUserMedia(daftar[i]);
-        PCALL.tingkatMedia = i;
-        if (PCALL.jenis === "video" && PCALL.lokal.getVideoTracks().length === 0) PCALL.tanpaKamera = true;
-        return;
-      } catch (e) {
-        galat = e;
-        /* izin ditolak / tidak ada perangkat → variasi constraint tidak akan menolong */
-        if (e && (e.name === "NotAllowedError" || e.name === "SecurityError" || e.name === "NotFoundError" || e.name === "DevicesNotFoundError")) throw e;
-        /* mikrofon masih dipegang proses lain sebentar → beri jeda lalu ulangi konfigurasi yang sama */
-        if (ulang === 0 && i === 0) await new Promise(function (r) { setTimeout(r, 700); });
-      }
-    }
-    await new Promise(function (r) { setTimeout(r, 250); });
-  }
-  throw galat || new Error("Gagal mengambil kamera/mikrofon");
-}
-async function cobaLagiMedia() {
-  if (!PCALL.aktif || PCALL.cobaLagi) return;
-  PCALL.cobaLagi = true;
-  var bt = $("ceRetry"); if (bt) { bt.disabled = true; bt.textContent = "Mencoba…"; }
-  try {
-    await ambilMedia();
-  } catch (e) {
-    PCALL.cobaLagi = false;
-    if (bt) { bt.disabled = false; bt.textContent = "Coba lagi"; }
-    await tampilGalatMedia(e);
-    return;
-  }
-  PCALL.cobaLagi = false;
-  PCALL.galat = false;
-  if (bt) { bt.disabled = false; bt.textContent = "Coba lagi"; }
-  sembunyikanGalatMedia();
-  lanjutPanggilan(PCALL.opsiDering);
-}
-
-/* balik dari Pengaturan Android setelah memberi izin → coba otomatis */
-try {
-  document.addEventListener("visibilitychange", function () {
-    if (document.visibilityState === "visible" && PCALL.aktif && PCALL.galat) cobaLagiMedia();
-  });
-} catch (e) {}
-
-function pasangKanal(room) {
-  try { if (PCALL.chan) sb.removeChannel(PCALL.chan); } catch (e) {}
-  PCALL.chan = sb.channel("posel-call-" + room, { config: { broadcast: { self: false } } })
-    .on("broadcast", { event: "sig" }, function (p) { try { terimaSinyal(p.payload); } catch (e) {} })
-    .subscribe();
-}
-
-function pcUntuk(id) {
-  if (PCALL.pcs[id]) return PCALL.pcs[id];
-  var pc = new RTCPeerConnection({ iceServers: ICE_SERVERS });
-  PCALL.pcs[id] = pc;
-  if (PCALL.lokal) PCALL.lokal.getTracks().forEach(function (t) { try { pc.addTrack(t, PCALL.lokal); } catch (e) {} });
-  pc.onicecandidate = function (e) { if (e.candidate) kirimSig({ t: "ice", from: me.id, to: id, room: PCALL.room, cand: e.candidate.toJSON() }); };
-  pc.ontrack = function (e) { tampilTile(id, PCALL.nama[id] || "Teman", e.streams[0]); };
-  pc.onconnectionstatechange = function () {
-    var st = pc.connectionState;
-    if (st === "connected") { $("callInfo").textContent = "Tersambung"; hitungPeserta(); }
-    else if (st === "failed") { $("callInfo").textContent = "Koneksi gagal"; }
-    else if (st === "disconnected") { $("callInfo").textContent = "Terputus…"; }
-  };
-  return pc;
-}
-
-async function tawari(id) {
-  var pc = pcUntuk(id);
-  try {
-    var off = await pc.createOffer();
-    await pc.setLocalDescription(off);
-    kirimSig({ t: "offer", from: me.id, to: id, room: PCALL.room, sdp: { type: pc.localDescription.type, sdp: pc.localDescription.sdp } });
-  } catch (e) {}
-}
-
-async function jawabTawaran(m) {
-  var pc = pcUntuk(m.from);
-  try {
-    await pc.setRemoteDescription(new RTCSessionDescription(m.sdp));
-    flushIce(m.from);
-    var ans = await pc.createAnswer();
-    await pc.setLocalDescription(ans);
-    kirimSig({ t: "answer", from: me.id, to: m.from, room: PCALL.room, sdp: { type: pc.localDescription.type, sdp: pc.localDescription.sdp } });
-  } catch (e) {}
-}
-
-function flushIce(id) {
-  var pc = PCALL.pcs[id]; if (!pc) return;
-  var q = PCALL.cand[id] || [];
-  q.forEach(function (c) { try { pc.addIceCandidate(new RTCIceCandidate(c)).catch(function () {}); } catch (e) {} });
-  PCALL.cand[id] = [];
-}
-
-function terimaSinyal(m) {
-  if (!m || !m.t || !PCALL.aktif) return;
-  if (m.from === me.id) return;
-  if (m.room && m.room !== PCALL.room) return;
-  if (m.to && m.to !== me.id) return;
-  if (m.t === "join") {
-    PCALL.nama[m.from] = m.nama || "Teman";
-    kirimSig({ t: "here", from: me.id, nama: me.display_name, room: PCALL.room, to: m.from, jenis: PCALL.jenis });
-    if (String(me.id) < String(m.from)) tawari(m.from);
-  } else if (m.t === "here") {
-    PCALL.nama[m.from] = m.nama || "Teman";
-    if (String(me.id) < String(m.from)) tawari(m.from);
-  } else if (m.t === "offer") {
-    jawabTawaran(m);
-  } else if (m.t === "answer") {
-    var pc = PCALL.pcs[m.from]; if (!pc) return;
-    pc.setRemoteDescription(new RTCSessionDescription(m.sdp)).then(function () { flushIce(m.from); }).catch(function () {});
-  } else if (m.t === "ice") {
-    var c = m.cand; if (!c) return;
-    var pc2 = PCALL.pcs[m.from];
-    if (pc2 && pc2.remoteDescription && pc2.remoteDescription.type) { try { pc2.addIceCandidate(new RTCIceCandidate(c)).catch(function () {}); } catch (e) {} }
-    else { (PCALL.cand[m.from] = PCALL.cand[m.from] || []).push(c); }
-  } else if (m.t === "bye") {
-    tutupPeer(m.from, true);
-  }
-}
-
-function tampilTile(id, nama, stream) {
-  var box = $("callTiles"); if (!box) return;
-  var el = document.getElementById("ct_" + id);
-  if (!el) {
-    el = document.createElement("div");
-    el.className = "call-tile"; el.id = "ct_" + id;
-    el.innerHTML = '<video autoplay playsinline></video><span class="ct-nm"></span>';
-    box.appendChild(el);
-  }
-  var v = el.querySelector("video");
-  if (stream && v.srcObject !== stream) { v.srcObject = stream; v.play().catch(function () {}); }
-  el.querySelector(".ct-nm").textContent = nama || "Teman";
-  hitungPeserta();
-}
-
-function hitungPeserta() {
-  var n = document.querySelectorAll("#callTiles .call-tile").length;
-  var box = $("callTiles");
-  if (box) box.className = n > 1 ? "multi" : "";
-  if ($("callInfo")) $("callInfo").textContent = n ? (n + 1) + " peserta" : "Menunggu peserta…";
-}
-
-function tutupPeer(id, hapus) {
-  var pc = PCALL.pcs[id];
-  if (pc) { try { pc.close(); } catch (e) {} delete PCALL.pcs[id]; }
-  if (hapus) { var el = document.getElementById("ct_" + id); if (el) el.remove(); }
-  hitungPeserta();
-}
-
-function mulaiTimer() {
-  PCALL.t0 = Date.now();
-  clearInterval(PCALL.timer);
-  PCALL.timer = setInterval(function () {
-    var s = Math.floor((Date.now() - PCALL.t0) / 1000);
-    var t = ("0" + Math.floor(s / 60)).slice(-2) + ":" + ("0" + (s % 60)).slice(-2);
-    var el = $("callTimer"); if (el) el.textContent = t;
-  }, 1000);
-}
-
-function lanjutPanggilan(dering) {
-  var lok = $("callLokal");
-  var adaLokal = !!(PCALL.lokal && PCALL.lokal.getVideoTracks().length);
-  if (lok) {
-    lok.srcObject = PCALL.lokal || null;
-    lok.style.display = (PCALL.jenis === "video" && adaLokal) ? "" : "none";
-  }
-  PCALL.tanpaKamera = !adaLokal;
-  if (PCALL.jenis === "video" && adaLokal) { $("cbtnCam").style.display = ""; }
-  pasangKanal(PCALL.room);
-  kirimSig({ t: "join", from: me.id, nama: me.display_name, room: PCALL.room, jenis: adaLokal ? PCALL.jenis : "audio" });
-  if (dering) {
-    kirimRing({
-      t: "ring",
-      from: me.id,
-      nama: me.display_name,
-      room: PCALL.room,
-      jenis: adaLokal ? PCALL.jenis : "audio",
-      to: chatAktif.kind === "dm" ? chatAktif.peerId : "",
-      gid: chatAktif.kind === "group" ? chatAktif.id : ""
-    });
-  }
-  if (PCALL.jenis === "video" && !adaLokal) {
-    if ($("callInfo")) $("callInfo").textContent = "Kamera mati, suara saja";
-  }
-  mulaiTimer();
-}
-
-async function mulaiPanggilan(jenis, opsi) {
-  opsi = opsi || {};
-  if (!sb || mode !== "cloud") { alert("Panggilan hanya jalan di mode Cloud (sudah login)."); return; }
-  if (!chatAktif) { alert("Buka ruang chat dulu."); return; }
-  if (PCALL.aktif) return;
-  PCALL.aktif = true;
-  PCALL.jenis = jenis === "audio" ? "audio" : "video";
-  PCALL.room = kunciRuang();
-  PCALL.opsiDering = !opsi.terima;
-  PCALL.pcs = {}; PCALL.cand = {}; PCALL.nama = {}; PCALL.mic = true; PCALL.cam = PCALL.jenis === "video";
-  PCALL.lokal = null; PCALL.tanpaKamera = false; PCALL.galat = false; PCALL.cobaLagi = false;
-  $("callWho").textContent = namaRuangPanggilan();
-  $("callInfo").textContent = opsi.terima ? "Menyambungkan…" : "Memanggil…";
-  $("callTimer").textContent = "00:00";
-  $("callTiles").innerHTML = "";
-  $("cbtnMic").classList.remove("off"); $("cbtnMic").textContent = "🎤";
-  $("cbtnCam").classList.remove("off"); $("cbtnCam").textContent = "🎥";
-  $("cbtnCam").style.display = PCALL.jenis === "video" ? "" : "none";
-  sembunyikanGalatMedia();
-  $("callLayer").classList.add("on");
-  try {
-    await ambilMedia();
-  } catch (e) {
-    await tampilGalatMedia(e);
-    return;
-  }
-  lanjutPanggilan(PCALL.opsiDering);
-}
-
-function toggleMic() {
-  if (!PCALL.lokal) return;
-  PCALL.mic = !PCALL.mic;
-  PCALL.lokal.getAudioTracks().forEach(function (t) { t.enabled = PCALL.mic; });
-  $("cbtnMic").classList.toggle("off", !PCALL.mic);
-  $("cbtnMic").textContent = PCALL.mic ? "🎤" : "🔇";
-}
-
-function toggleCam() {
-  if (!PCALL.lokal) return;
-  PCALL.cam = !PCALL.cam;
-  PCALL.lokal.getVideoTracks().forEach(function (t) { t.enabled = PCALL.cam; });
-  $("cbtnCam").classList.toggle("off", !PCALL.cam);
-  $("cbtnCam").textContent = PCALL.cam ? "🎥" : "🚫";
-}
-
-function akhiriPanggilan(kirim) {
-  if (!PCALL.aktif) return;
-  if (kirim) {
-    kirimSig({ t: "bye", from: me.id, room: PCALL.room });
-    kirimRing({ t: "batal", from: me.id, room: PCALL.room });
-  }
-  bersihPanggilan();
-}
-
-function bersihPanggilan() {
-  Object.keys(PCALL.pcs).forEach(function (id) { tutupPeer(id, true); });
-  if (PCALL.lokal) { PCALL.lokal.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} }); PCALL.lokal = null; }
-  try { if (PCALL.chan) sb.removeChannel(PCALL.chan); } catch (e) {}
-  PCALL.chan = null;
-  clearInterval(PCALL.timer); PCALL.timer = null;
-  var box = $("callTiles"); if (box) { box.innerHTML = ""; box.className = ""; }
-  var lok = $("callLokal"); if (lok) { lok.srcObject = null; }
-  var lay = $("callLayer"); if (lay) lay.classList.remove("on");
-  sembunyikanGalatMedia();
-  if ($("callInfo")) $("callInfo").textContent = "";
-  if ($("callTimer")) $("callTimer").textContent = "00:00";
-  PCALL.aktif = false; PCALL.room = ""; PCALL.pcs = {}; PCALL.cand = {}; PCALL.tanpaKamera = false; PCALL.galat = false; PCALL.cobaLagi = false;
-}
-
-/* tombol di HTML memanggil fungsi ini dari scope global */
-try {
-  Object.assign(window, {
-    mulaiPanggilan: mulaiPanggilan,
-    akhiriPanggilan: akhiriPanggilan,
-    terimaDering: terimaDering,
-    tolakDering: tolakDering,
-    toggleMic: toggleMic,
-    toggleCam: toggleCam,
-    cobaLagiMedia: cobaLagiMedia,
-    bukaIzinMedia: bukaIzinMedia,
-    bukaDiChrome: bukaDiChrome,
-    langgananDering: langgananDering
-  });
-} catch (e) {}
-
 /* ---------- Realtime (cloud) ---------- */
 function langgananRealtime() {
   if (!sb) return;
@@ -3476,7 +3091,6 @@ function langgananRealtime() {
     .subscribe();
 }
 /* aktifkan dering panggilan */
-try { langgananDering(); } catch (e) {}
 function namaPengirim(id) {
   const k = kontakSaya.find((x) => x.id === id);
   return k ? k.display_name : "Teman";
@@ -3487,6 +3101,7 @@ window.pindahTab = pindahTab; window.openChat = openChat; window.closeChat = clo
 window.gantiHalaman = gantiHalaman; window.daftar = daftar; window.masuk = masuk; window.lupaPass = lupaPass;
 window.tampilInfoPosEl = tampilInfoPosEl; window.tampilSyarat = tampilSyarat; window.tabBawah = tabBawah;
 window.keluarGrup = keluarGrup;
+window.vnTekan = vnTekan; window.vnStop = vnStop; window.vnBatal = vnBatal;
 window.sendMsg = sendMsg; window.sendPing = sendPing; window.tambahTeman = tambahTeman;
 window.pasangApp = pasangApp; window.aturPingLatar = aturPingLatar; window.tesNada = tesNada;
 window.bagikanApp = bagikanApp; window.bagikanThreads = bagikanThreads; window.bagikanWA = bagikanWA;
@@ -3859,7 +3474,7 @@ window.bukaRubrik = bukaRubrik; window.tutupRubrik = tutupRubrik; window.kirimRu
 //# sourceMappingURL=hls.min.js.map
 </script>
 <script>
-/* ===== Discover / TV v4.11.2 ===== */
+/* ===== Discover / TV v4.12.0 ===== */
 var DP_CH_EXTRA = [
   {"n": "RCTI", "u": "", "c": "Indonesia", "q": "1"},
   {"n": "RCTI", "u": "", "c": "Indonesia", "q": "1|2"},
@@ -4109,25 +3724,5 @@ function dpInfo(){
 }
 </script>
 
-<div id="callLayer">
-  <div id="callTop"><b id="callWho">Panggilan</b><span id="callInfo">Menghubungkan…</span><span id="callTimer">00:00</span></div>
-  <div id="callTiles"></div>
-  <div id="callErr">
-    <b id="ceJudul">Kamera/mikrofon tidak bisa dipakai</b>
-    <div id="cePesan"></div>
-    <div class="ce-diag" id="ceDiag"></div>
-    <div class="ce-act"><button id="ceIzin" onclick="bukaIzinMedia()" style="display:none;background:#1f6feb;color:#fff">Buka Izin</button><button id="ceChrome" onclick="bukaDiChrome()" style="display:none;background:#5a4a1f;color:#fff">Buka di Chrome</button><button id="ceRetry" onclick="cobaLagiMedia()">Coba lagi</button><button id="ceClose" onclick="akhiriPanggilan(true)">Tutup</button></div>
-  </div>
-  <video id="callLokal" autoplay playsinline muted></video>
-  <div id="callBar">
-    <button class="cbtn" id="cbtnMic" onclick="toggleMic()" title="Mikrofon">🎤</button>
-    <button class="cbtn" id="cbtnCam" onclick="toggleCam()" title="Kamera">🎥</button>
-    <button class="cbtn end" id="cbtnEnd" onclick="akhiriPanggilan(true)" title="Akhiri">📵</button>
-  </div>
-</div>
-<div id="callRing">
-  <div class="cr-top"><div class="cr-ava" id="crAva">T</div><div><b id="crNama">Teman</b><div class="cr-sub" id="crSub">Panggilan…</div></div></div>
-  <div class="cr-act"><button id="crTolak" onclick="tolakDering()">Tolak</button><button id="crTerima" onclick="terimaDering()">Terima</button></div>
-</div>
 </body>
 </html>
