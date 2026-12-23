@@ -3531,7 +3531,7 @@ try {
   _nama.forEach(function(kb){
     var a = _grup[kb], b = a._b;
     if (a.length > 1) {
-      a.forEach(function(c, i){ _final.push({ n: b + ' ' + (i + 1), u: c.u, c: c.c, q: c.q }); });
+      a.forEach(function(c, i){ _final.push({ n: b + ' ' + (i + 1), u: c.u, c: a[0].c, q: c.q }); });
     } else {
       _final.push({ n: a[0].n, u: a[0].u, c: a[0].c, q: a[0].q });
     }
