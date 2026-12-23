@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v4.11.1 · tema BBMe + Rubrik -->
+<!-- v4.11.2 · tema BBMe + Rubrik -->
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -320,7 +320,7 @@ body.chat-aktif { overflow: hidden; height: 100%; }
 #pfWrap { background: var(--av) !important; }
 #pfHuruf { color: var(--accent) !important; }
 
-/* ===== Discover / TV v4.11.1 ===== */
+/* ===== Discover / TV v4.11.2 ===== */
 #pageDiscover.active { display:flex; flex-direction:column; height:100vh; height:100dvh; overflow:hidden; }
 #pageDiscover .dp-wrap { flex:1; overflow-y:auto; padding:12px 12px 24px; -webkit-overflow-scrolling:touch; background:#fff; }
 .dp-player-box { position:sticky; top:0; z-index:5; background:#0b1622; border-radius:14px; overflow:hidden; margin-bottom:12px; }
@@ -337,7 +337,7 @@ body.chat-aktif { overflow: hidden; height: 100%; }
 .dp-hint { font-size:12px; color:#5a6b82; line-height:1.5; margin:4px 2px 0; }
 
 
-/* ===== Tentang v4.11.1 ===== */
+/* ===== Tentang v4.11.2 ===== */
 #pageTentang.active { display:flex; flex-direction:column; height:100vh; height:100dvh; overflow:hidden; }
 #pageTentang .tt-wrap { flex:1; overflow-y:auto; padding:16px 14px 28px; background:#fff; }
 .tt-logo { width:64px; height:64px; border-radius:18px; background:linear-gradient(135deg,#0f8fd8,#0b6ba8); color:#fff; font-size:26px; font-weight:800; display:flex; align-items:center; justify-content:center; margin:6px auto 10px; }
@@ -350,7 +350,7 @@ body.chat-aktif { overflow: hidden; height: 100%; }
 .tt-link { display:block; text-align:center; font-size:12.5px; color:#0b6ba8; text-decoration:none; margin:10px 0 0; }
 
 
-/* ===== Panggilan suara & video (v4.11.1) ===== */
+/* ===== Panggilan suara & video (v4.11.2) ===== */
 #callLayer{position:fixed;inset:0;z-index:9000;background:#0b141a;display:none;flex-direction:column;color:#fff}
 #callLayer.on{display:flex}
 #callTop{display:flex;align-items:center;gap:8px;padding:12px 14px;background:rgba(0,0,0,.35);flex:0 0 auto}
@@ -376,13 +376,13 @@ body.chat-aktif { overflow: hidden; height: 100%; }
 #callRing button{flex:1;padding:11px;border-radius:10px;border:0;font-weight:600;font-size:14px}
 #crTolak{background:#3a4a54;color:#fff}
 #crTerima{background:#20b15a;color:#fff}
-/* v4.11.1: panel galat kamera/mikrofon */
+/* v4.11.2: panel galat kamera/mikrofon */
 #callErr{display:none;margin:8px 12px 0;padding:12px;background:#2a1a1c;border:1px solid #6c3b3f;border-radius:12px;font-size:12.5px;line-height:1.45;flex:0 0 auto;max-height:50vh;overflow:auto}
 #callErr.on{display:block}
 #callErr b{display:block;font-size:13.5px;margin-bottom:6px;color:#ffb0b0}
 #callErr .ce-diag{margin-top:8px;font-size:10.5px;opacity:.65;word-break:break-word;font-family:ui-monospace,monospace}
-#callErr .ce-act{display:flex;gap:8px;margin-top:10px}
-#callErr .ce-act button{flex:1;padding:9px;border-radius:9px;border:0;font-weight:600;font-size:13px}
+#callErr .ce-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#callErr .ce-act button{flex:1 1 44%;min-width:110px;padding:9px;border-radius:9px;border:0;font-weight:600;font-size:13px}
 #ceRetry{background:#20b15a;color:#fff}
 #ceClose{background:#3a4a54;color:#fff}
 </style>
@@ -537,7 +537,7 @@ body.chat-aktif { overflow: hidden; height: 100%; }
         <p style="margin:8px 0 0;font-size:13px">Mode: <span id="setMode"></span></p>
         <div class="panel-refresh">
           <div class="panel-refresh-judul">Versi &amp; pembaruan</div>
-          <div class="panel-refresh-info">Versi web: <b id="setVersi">v4.11.1</b> • Mode: <span id="setModePanel"></span></div>
+          <div class="panel-refresh-info">Versi web: <b id="setVersi">v4.11.2</b> • Mode: <span id="setModePanel"></span></div>
           <div class="panel-refresh-btns">
             <button type="button" onclick="muatUlangSegar()">Muat ulang</button>
             <button type="button" class="sekunder" onclick="bersihkanCache()">Hapus cache</button>
@@ -750,7 +750,7 @@ body.chat-aktif { overflow: hidden; height: 100%; }
     <div class="tt-wrap">
       <div class="tt-logo">PE</div>
       <div class="tt-nama">Pos-El</div>
-      <div class="tt-ver">Versi web v4.11.1 · Chat + Rubrik + Discover + Panggilan</div>
+      <div class="tt-ver">Versi web v4.11.2 · Chat + Rubrik + Discover + Panggilan</div>
 
       <div class="tt-card">
         <b>Apa ini</b>
@@ -762,8 +762,8 @@ body.chat-aktif { overflow: hidden; height: 100%; }
         <ul class="tt-list">
           <li>Chat pribadi &amp; grup dengan PIN</li>
           <li>Rubrik — ruang publik anonim + PING (getar &amp; layar bergoyang)</li>
-          <li>Discover — nonton 193 channel TV publik (HLS), sumber diperbarui v4.11.1</li>
-          <li>Panggilan suara &amp; video (1-on-1 dan grup 3–4 orang, lewat WebRTC) — v4.11.1: izin kamera/mikrofon diminta sejak app dibuka, ada panel diagnosa + tombol Coba lagi / Buka Izin</li>
+          <li>Discover — nonton 193 channel TV publik (HLS), sumber diperbarui v4.11.2</li>
+          <li>Panggilan suara &amp; video (1-on-1 dan grup 3–4 orang, lewat WebRTC) — v4.11.2: izin kamera/mikrofon diminta sejak app dibuka, ada panel diagnosa + tombol Coba lagi / Buka Izin</li>
           <li>Umpan cerita &amp; Now Playing</li>
           <li>Mode Cloud Supabase (sinkron antar HP)</li>
         </ul>
@@ -2980,7 +2980,7 @@ function salinLinkApp() { salinKe(LINK_APP, "Link disalin: " + LINK_APP); }
 function salinPin() { try { navigator.clipboard.writeText(me.pin); alert("PIN disalin: " + me.pin); } catch { prompt("Salin PIN:", me.pin); } }
 function tesPing() { tampilPing(me.display_name + " (tes)"); }
 
-/* ================= Panggilan suara & video (WebRTC, v4.11.1) ================= */
+/* ================= Panggilan suara & video (WebRTC, v4.11.2) ================= */
 var ICE_SERVERS = [
   { urls: "stun:stun.l.google.com:19302" },
   { urls: "stun:stun1.l.google.com:19302" },
@@ -3060,7 +3060,7 @@ async function terimaDering() {
   mulaiPanggilan(d.jenis, { terima: true });
 }
 
-/* ---------- ambil kamera/mikrofon (v4.11.1: bertingkat + diagnosa) ---------- */
+/* ---------- ambil kamera/mikrofon (v4.11.2: bertingkat + diagnosa) ---------- */
 function pesanGalatMedia(e) {
   var n = (e && e.name) || "", s = (e && e.message) || "";
   if (n === "NotAllowedError" || n === "SecurityError" || /permission|not allowed|denied/i.test(s))
@@ -3078,6 +3078,16 @@ async function diagMedia() {
   try {
     if (window.PosElNative && typeof window.PosElNative.izinMedia === "function") {
       try { out.push("apk:" + window.PosElNative.izinMedia()); } catch (e) {}
+    }
+  } catch (e) {}
+  try {
+    if (window.PosElNative && typeof window.PosElNative.micTes === "function") {
+      try { out.push("micHW:" + window.PosElNative.micTes()); } catch (e) { out.push("micHW:?"); }
+    }
+  } catch (e) {}
+  try {
+    if (window.PosElNative && typeof window.PosElNative.versiWebView === "function") {
+      try { out.push("wv:" + window.PosElNative.versiWebView()); } catch (e) {}
     }
   } catch (e) {}
   try {
@@ -3100,6 +3110,12 @@ async function diagMedia() {
 function sembunyikanGalatMedia() {
   var el = $("callErr"); if (el) el.classList.remove("on");
 }
+function bukaDiChrome() {
+  try {
+    if (window.PosElNative && typeof window.PosElNative.bukaLink === "function")
+      window.PosElNative.bukaLink("https://tulus-kn.github.io/Pos-El/?c=1");
+  } catch (e) {}
+}
 function bukaIzinMedia() {
   try {
     if (window.PosElNative && typeof window.PosElNative.bukaIzinApp === "function") window.PosElNative.bukaIzinApp();
@@ -3112,6 +3128,7 @@ async function tampilGalatMedia(e) {
   $("cePesan").textContent = pesanGalatMedia(e);
   try {
     if (window.PosElNative && typeof window.PosElNative.bukaIzinApp === "function") $("ceIzin").style.display = "";
+    if (window.PosElNative && typeof window.PosElNative.bukaLink === "function") $("ceChrome").style.display = "";
   } catch (x) {}
   $("ceDiag").textContent = "kode: " + ((e && e.name) || "-") + " | " + ((e && e.message) || "-") + "\n" + (await diagMedia());
   el.classList.add("on");
@@ -3126,26 +3143,33 @@ async function ambilMedia() {
     throw er;
   }
   var ma = { echoCancellation: true, noiseSuppression: true, autoGainControl: true };
+  var polos = { echoCancellation: false, noiseSuppression: false, autoGainControl: false };
   var daftar = PCALL.jenis === "video"
     ? [
         { audio: ma, video: { width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 24 }, facingMode: "user" } },
         { audio: ma, video: true },
-        { audio: ma, video: false }
+        { audio: polos, video: true },
+        { audio: polos, video: false },
+        { audio: true, video: false }
       ]
-    : [{ audio: ma, video: false }, { audio: true, video: false }];
+    : [{ audio: ma, video: false }, { audio: polos, video: false }, { audio: true, video: false }];
   var galat = null;
   for (var i = 0; i < daftar.length; i++) {
-    try {
-      PCALL.lokal = await navigator.mediaDevices.getUserMedia(daftar[i]);
-      PCALL.tingkatMedia = i;
-      if (PCALL.jenis === "video" && PCALL.lokal.getVideoTracks().length === 0) PCALL.tanpaKamera = true;
-      return;
-    } catch (e) {
-      galat = e;
-      /* izin ditolak / tidak ada perangkat → turun tingkat tidak akan menolong */
-      if (e && (e.name === "NotAllowedError" || e.name === "SecurityError" || e.name === "NotFoundError" || e.name === "DevicesNotFoundError")) throw e;
-      await new Promise(function (r) { setTimeout(r, 400); });
+    for (var ulang = 0; ulang < 2; ulang++) {
+      try {
+        PCALL.lokal = await navigator.mediaDevices.getUserMedia(daftar[i]);
+        PCALL.tingkatMedia = i;
+        if (PCALL.jenis === "video" && PCALL.lokal.getVideoTracks().length === 0) PCALL.tanpaKamera = true;
+        return;
+      } catch (e) {
+        galat = e;
+        /* izin ditolak / tidak ada perangkat → variasi constraint tidak akan menolong */
+        if (e && (e.name === "NotAllowedError" || e.name === "SecurityError" || e.name === "NotFoundError" || e.name === "DevicesNotFoundError")) throw e;
+        /* mikrofon masih dipegang proses lain sebentar → beri jeda lalu ulangi konfigurasi yang sama */
+        if (ulang === 0 && i === 0) await new Promise(function (r) { setTimeout(r, 700); });
+      }
     }
+    await new Promise(function (r) { setTimeout(r, 250); });
   }
   throw galat || new Error("Gagal mengambil kamera/mikrofon");
 }
@@ -3399,6 +3423,7 @@ try {
     toggleCam: toggleCam,
     cobaLagiMedia: cobaLagiMedia,
     bukaIzinMedia: bukaIzinMedia,
+    bukaDiChrome: bukaDiChrome,
     langgananDering: langgananDering
   });
 } catch (e) {}
@@ -3834,7 +3859,7 @@ window.bukaRubrik = bukaRubrik; window.tutupRubrik = tutupRubrik; window.kirimRu
 //# sourceMappingURL=hls.min.js.map
 </script>
 <script>
-/* ===== Discover / TV v4.11.1 ===== */
+/* ===== Discover / TV v4.11.2 ===== */
 var DP_CH_EXTRA = [
   {"n": "RCTI", "u": "", "c": "Indonesia", "q": "1"},
   {"n": "RCTI", "u": "", "c": "Indonesia", "q": "1|2"},
@@ -4091,7 +4116,7 @@ function dpInfo(){
     <b id="ceJudul">Kamera/mikrofon tidak bisa dipakai</b>
     <div id="cePesan"></div>
     <div class="ce-diag" id="ceDiag"></div>
-    <div class="ce-act"><button id="ceIzin" onclick="bukaIzinMedia()" style="display:none;background:#1f6feb;color:#fff">Buka Izin</button><button id="ceRetry" onclick="cobaLagiMedia()">Coba lagi</button><button id="ceClose" onclick="akhiriPanggilan(true)">Tutup</button></div>
+    <div class="ce-act"><button id="ceIzin" onclick="bukaIzinMedia()" style="display:none;background:#1f6feb;color:#fff">Buka Izin</button><button id="ceChrome" onclick="bukaDiChrome()" style="display:none;background:#5a4a1f;color:#fff">Buka di Chrome</button><button id="ceRetry" onclick="cobaLagiMedia()">Coba lagi</button><button id="ceClose" onclick="akhiriPanggilan(true)">Tutup</button></div>
   </div>
   <video id="callLokal" autoplay playsinline muted></video>
   <div id="callBar">
