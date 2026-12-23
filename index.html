@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v4.9.1 · tema BBMe + Rubrik -->
+<!-- v4.10.0 · tema BBMe + Rubrik -->
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -320,7 +320,7 @@ body.chat-aktif { overflow: hidden; height: 100%; }
 #pfWrap { background: var(--av) !important; }
 #pfHuruf { color: var(--accent) !important; }
 
-/* ===== Discover / TV v4.9.1 ===== */
+/* ===== Discover / TV v4.10.0 ===== */
 #pageDiscover.active { display:flex; flex-direction:column; height:100vh; height:100dvh; overflow:hidden; }
 #pageDiscover .dp-wrap { flex:1; overflow-y:auto; padding:12px 12px 24px; -webkit-overflow-scrolling:touch; background:#fff; }
 .dp-player-box { position:sticky; top:0; z-index:5; background:#0b1622; border-radius:14px; overflow:hidden; margin-bottom:12px; }
@@ -337,7 +337,7 @@ body.chat-aktif { overflow: hidden; height: 100%; }
 .dp-hint { font-size:12px; color:#5a6b82; line-height:1.5; margin:4px 2px 0; }
 
 
-/* ===== Tentang v4.9.1 ===== */
+/* ===== Tentang v4.10.0 ===== */
 #pageTentang.active { display:flex; flex-direction:column; height:100vh; height:100dvh; overflow:hidden; }
 #pageTentang .tt-wrap { flex:1; overflow-y:auto; padding:16px 14px 28px; background:#fff; }
 .tt-logo { width:64px; height:64px; border-radius:18px; background:linear-gradient(135deg,#0f8fd8,#0b6ba8); color:#fff; font-size:26px; font-weight:800; display:flex; align-items:center; justify-content:center; margin:6px auto 10px; }
@@ -501,7 +501,7 @@ body.chat-aktif { overflow: hidden; height: 100%; }
         <p style="margin:8px 0 0;font-size:13px">Mode: <span id="setMode"></span></p>
         <div class="panel-refresh">
           <div class="panel-refresh-judul">Versi &amp; pembaruan</div>
-          <div class="panel-refresh-info">Versi web: <b id="setVersi">v4.9.1</b> • Mode: <span id="setModePanel"></span></div>
+          <div class="panel-refresh-info">Versi web: <b id="setVersi">v4.10.0</b> • Mode: <span id="setModePanel"></span></div>
           <div class="panel-refresh-btns">
             <button type="button" onclick="muatUlangSegar()">Muat ulang</button>
             <button type="button" class="sekunder" onclick="bersihkanCache()">Hapus cache</button>
@@ -713,7 +713,7 @@ body.chat-aktif { overflow: hidden; height: 100%; }
     <div class="tt-wrap">
       <div class="tt-logo">PE</div>
       <div class="tt-nama">Pos-El</div>
-      <div class="tt-ver">Versi web v4.9.1 · Chat + Rubrik + Discover</div>
+      <div class="tt-ver">Versi web v4.10.0 · Chat + Rubrik + Discover</div>
 
       <div class="tt-card">
         <b>Apa ini</b>
@@ -725,7 +725,7 @@ body.chat-aktif { overflow: hidden; height: 100%; }
         <ul class="tt-list">
           <li>Chat pribadi &amp; grup dengan PIN</li>
           <li>Rubrik — ruang publik anonim + PING (getar &amp; layar bergoyang)</li>
-          <li>Discover — nonton 180 channel TV publik (HLS), sumber diperbarui v4.9.1</li>
+          <li>Discover — nonton 194 channel TV publik (HLS), sumber diperbarui v4.10.0</li>
           <li>Umpan cerita &amp; Now Playing</li>
           <li>Mode Cloud Supabase (sinkron antar HP)</li>
         </ul>
@@ -3371,18 +3371,38 @@ window.bukaRubrik = bukaRubrik; window.tutupRubrik = tutupRubrik; window.kirimRu
 //# sourceMappingURL=hls.min.js.map
 </script>
 <script>
-/* ===== Discover / TV v4.9.1 ===== */
+/* ===== Discover / TV v4.10.0 ===== */
 var DP_CH_EXTRA = [
+  {"n": "RCTI", "u": "", "c": "Indonesia", "q": "1"},
+  {"n": "RCTI", "u": "", "c": "Indonesia", "q": "1|2"},
   {"n": "RCTI", "u": "https://astatv.karaa.web.id/api/s/6.m3u8", "c": "Indonesia"},
-  {"n": "RCTI 2", "u": "", "c": "Indonesia", "q": "1"},
+  {"n": "SCTV", "u": "https://op-flashcon-digdayahd-1.dens.tv/h/h0217/index.m3u8", "c": "Indonesia"},
   {"n": "SCTV", "u": "https://astatv.karaa.web.id/api/s/871.m3u8", "c": "Indonesia"},
-  {"n": "SCTV 2", "u": "https://op-flashcon-digdayahd-1.dens.tv/h/h0217/index.m3u8", "c": "Indonesia"},
+  {"n": "Indosiar", "u": "https://op-flashcon-digdayahd-1.dens.tv/h/h0235/02.m3u8", "c": "Indonesia"},
+  {"n": "Indosiar", "u": "https://op-group1-densxvisionhd-1.dens.tv/h/h0235/02.m3u8", "c": "Indonesia"},
   {"n": "Indosiar", "u": "https://astatv.karaa.web.id/api/s/1053.m3u8", "c": "Indonesia"},
+  {"n": "GTV", "u": "", "c": "Indonesia", "q": "3"},
+  {"n": "GTV", "u": "", "c": "Indonesia", "q": "3|2"},
   {"n": "GTV", "u": "https://astatv.karaa.web.id/api/s/10.m3u8", "c": "Indonesia"},
-  {"n": "GTV 2", "u": "", "c": "Indonesia", "q": "3"},
+  {"n": "MNCTV", "u": "", "c": "Indonesia", "q": "2"},
+  {"n": "MNCTV", "u": "", "c": "Indonesia", "q": "2|2"},
   {"n": "MNCTV", "u": "https://astatv.karaa.web.id/api/s/9.m3u8", "c": "Indonesia"},
-  {"n": "MNCTV 2", "u": "", "c": "Indonesia", "q": "2"},
-  {"n": "NET", "u": "https://astatv.karaa.web.id/api/s/5486.m3u8", "c": "Indonesia"}
+  {"n": "NET", "u": "https://astatv.karaa.web.id/api/s/5486.m3u8", "c": "Indonesia"},
+  {"n": "iNews", "u": "https://cdn.pishow.tv/ott/live/411/master.m3u8", "c": "Berita"},
+  {"n": "iNews", "u": "", "c": "Berita", "q": "4"},
+  {"n": "iNews", "u": "", "c": "Berita", "q": "4|2"},
+  {"n": "Trans TV", "u": "https://trans.diorx.my.id/transtv.m3u8", "c": "Indonesia"},
+  {"n": "Trans TV", "u": "https://live.cnbcindonesia.com/transtv/smil:transtv.smil/playlist.m3u8", "c": "Indonesia"},
+  {"n": "Trans7", "u": "https://trans.diorx.my.id/trans7.m3u8", "c": "Indonesia"},
+  {"n": "Trans7", "u": "https://live.cnbcindonesia.com/trans7/smil:trans7.smil/playlist.m3u8", "c": "Indonesia"},
+  {"n": "Moji", "u": "https://op-flashcon-digdayahd-1.dens.tv/h/h207/01.m3u8", "c": "Indonesia"},
+  {"n": "Moji", "u": "https://cdn.nng.cloudns.us/live/m3u8/id/d4ff175b1e2d419.m3u8", "c": "Indonesia"},
+  {"n": "tvOne", "u": "https://op-group1-densxvisionhd-1.dens.tv/h/h40/01.m3u8", "c": "Berita"},
+  {"n": "tvOne", "u": "https://op-flashcon-digdayahd-1.dens.tv/h/h40/index.m3u8", "c": "Berita"}
+];
+var DP_CH_MIRROR = [
+  {"n":"KOMPAS TV","u":"https://khano.nng.cloudns.us/live/m3u8/id/ae5f9d6bcd610b6.m3u8","c":"Indonesia"},
+  {"n":"METRO TV","u":"http://op-group1-densxvisionhd-1.dens.tv/h/h12/index.m3u8","c":"Indonesia"}
 ];
 var DP_CH_NEW = [
   {"n":"KompasTV","u":"https://astatv.karaa.web.id/api/s/18.m3u8","c":"Berita"},
@@ -3428,7 +3448,7 @@ var DP_CH_TV = [
   {"n": "Stara TV Parahyangan", "u": "https://parahyangan.staratv.id/hls/stream.m3u8", "c": "Indonesia"},
   {"n": "STARA TV | Malang", "u": "https://malang.staratv.id/hls/stream.m3u8", "c": "Indonesia"},
   {"n": "Sultra TV", "u": "http://122.248.43.242:1935/SULTRATV/_definst_/myStream/playlist.m3u8", "c": "Indonesia"},
-  {"n": "Trans 7", "u": "https://live.cnbcindonesia.com/trans7/smil:trans7.smil/playlist.m3u8", "c": "Indonesia"},
+  {"n": "Trans7", "u": "https://live.cnbcindonesia.com/trans7/smil:trans7.smil/playlist.m3u8", "c": "Indonesia"},
   {"n": "Trans TV", "u": "https://live.cnbcindonesia.com/transtv/smil:transtv.smil/playlist.m3u8", "c": "Indonesia"},
   {"n": "TV Tabalong 2", "u": "https://5bf7b725107e5.streamlock.net/tvtabalong/tvtabalong/playlist.m3u8", "c": "Indonesia"},
   {"n": "tvOne 2", "u": "https://op-flashcon-digdayahd-1.dens.tv/h/h40/index.m3u8", "c": "Indonesia"},
@@ -3493,17 +3513,32 @@ var DP_CH_TV = [
   {"n": "WWE Superstar Central", "u": "https://dpv6ceilvhyrw.cloudfront.net/playlist.m3u8", "c": "Olahraga"}
 ];
 var DP_CH = [{"n":"RTV","u":"https://rtvstream.rtv.co.id:4555/hls/rtv.m3u8","c":"Indonesia"},{"n":"TVRI","u":"https://ott-balancer.tvri.go.id/live/eds/Nasional/hls/Nasional.m3u8","c":"Indonesia"},{"n":"Moji","u":"https://op-flashcon-digdayahd-1.dens.tv/h/h207/01.m3u8","c":"Indonesia"},{"n":"Garuda TV","u":"https://hgmtv.com:19360/garudatvlivestreaming/garudatvlivestreaming.m3u8","c":"Indonesia"},{"n":"DAAI TV","u":"https://pull.daaiplus.com/live-DAAIPLUS/live-DAAIPLUS_HD.m3u8","c":"Indonesia"},{"n":"Nusantara TV","u":"https://nusantaratv.siar.us/nusantaratv/live/playlist.m3u8","c":"Indonesia"},{"n":"UGTV","u":"https://cdn.gunadarma.ac.id/streams/ugtv/ingestugtv.m3u8","c":"Indonesia"},{"n":"Dhoho TV","u":"https://dhohotv.siar.us/dhohotv/live/playlist.m3u8","c":"Indonesia"},{"n":"The Indonesia Channel","u":"https://restreamer.indonusa.id:8443/d5f4ad43-1b5a-4b0f-8bef-5b37224ed221.m3u8","c":"Indonesia"},{"n":"TVRI Jakarta","u":"https://ott-balancer.tvri.go.id/live/eds/DKI/hls/DKI.m3u8","c":"Indonesia"},{"n":"TVRI East Java","u":"https://ott-balancer.tvri.go.id/live/eds/Jatim/hls/Jatim.m3u8","c":"Indonesia"},{"n":"TVRI Bali","u":"https://ott-balancer.tvri.go.id/live/eds/Bali/hls/Bali.m3u8","c":"Indonesia"},{"n":"Salam TV","u":"https://live.salamtelevisi.com/hls/0/stream.m3u8","c":"Indonesia"},{"n":"Stara TV Malang","u":"https://malang.staratv.id/hls/0/stream.m3u8","c":"Indonesia"},{"n":"tvOne","u":"https://op-group1-densxvisionhd-1.dens.tv/h/h40/01.m3u8","c":"Berita"},{"n":"iNews","u":"https://cdn.pishow.tv/ott/live/411/master.m3u8","c":"Berita"},{"n":"TVRI World","u":"https://ott-balancer.tvri.go.id/live/eds/TVRIWorld/hls/TVRIWorld.m3u8","c":"Berita"},{"n":"CGTN","u":"https://amg00405-rakutentv-cgtn-rakuten-i9tar.amagi.tv/master.m3u8","c":"Berita"},{"n":"TRT World","u":"https://tv-trtworld.medya.trt.com.tr/master.m3u8","c":"Berita"},{"n":"BBC News South Asia","u":"https://mumbai-edge.smartplaytv.in/BBCNews/index.m3u8","c":"Berita"},{"n":"CNN International","u":"https://d3bp6dwmpbdajl.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ury0meh5m4nzm/index.m3u8","c":"Internasional"},{"n":"Al Jazeera English","u":"https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8","c":"Internasional"},{"n":"Sky News Australia","u":"https://skynewsau-live.akamaized.net/hls/live/2002689/skynewsau-extra1/master.m3u8","c":"Internasional"},{"n":"NHK World-Japan","u":"https://media-tyo.hls.nhkworld.jp/hls/wp/live/master.m3u8","c":"Internasional"},{"n":"NDTV 24x7","u":"https://web-ndtv24x7-uk.akamaized.net/hls/live/2109290/ndtv24x7uk/master.m3u8","c":"Internasional"},{"n":"France 24 English","u":"https://freem3u.xyz/api/live/play.m3u8?vid=96","c":"Internasional"},{"n":"ABC News Live 1","u":"https://abcnews-livestreams.akamaized.net/out/v1/42a9b78d0a1f4b6599bbdfb1ae512bc4/abcn-live-01-cmaf-manifest/abcn-live-01-index.m3u8","c":"Internasional"},{"n":"CNBC UK","u":"https://amg01079-nbcuuk-amg01079c2-samsung-gb-1258.playouts.now.amagi.tv/playlist.m3u8","c":"Internasional"},{"n":"Euronews English HD","u":"https://dash4.antik.sk/live/test_euronews/playlist.m3u8","c":"Internasional"},{"n":"FUEL TV","u":"https://amg01074-fueltv-fueltvemeaen-rakuten-b6j62.amagi.tv/hls/amagi_hls_data_rakutenAA-fueltvemeaen/CDN/master.m3u8","c":"Olahraga"},{"n":"Fox Sports News","u":"https://skynewsau-live-premium.akamaized.net/hls/live/2105307/foxsportsnews/live_1080p.m3u8","c":"Olahraga"},{"n":"beIN SPORTS XTRA Español","u":"https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol.m3u8","c":"Olahraga"},{"n":"PGA Tour","u":"https://d11k1mnrgfposz.cloudfront.net/playlist.m3u8","c":"Olahraga"},{"n":"FightBox HD","u":"https://nosignal1.antenaplay.ro/hls/fightbox-hd/index.m3u8","c":"Olahraga"},{"n":"FITE 24/7","u":"https://d3d85c7qkywguj.cloudfront.net/scheduler/scheduleMaster/263.m3u8","c":"Olahraga"},{"n":"DD Sports","u":"https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/b17adfe543354fdd8d189b110617cddd/index.m3u8","c":"Olahraga"},{"n":"NBA AntenaPlay","u":"https://stream1.antenaplay.ro/promo/nba-meci/playlist.m3u8","c":"Olahraga"},{"n":"KTV Sport","u":"https://kwtspta.cdn.mangomolo.com/sp/smil:sp.stream.smil/chunklist.m3u8","c":"Olahraga"},{"n":"AlloCine","u":"https://d1yl6bf4hrzbr0.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-5km3zs4zs9sp0/allo.m3u8","c":"Film"},{"n":"FILMBOX+ Festival","u":"https://dash3.antik.sk/live/test_filmbox_arthouse_atk_1200/playlist.m3u8","c":"Film"},{"n":"FILMBOX+ Hits Romania","u":"https://nosignal1.antenaplay.ro/hls/fb-hits-sd/index.m3u8","c":"Film"},{"n":"Goldmines Movies","u":"https://mumt04.tangotv.in/m18aqlK4GOLDMINEMOVIES/index.m3u8","c":"Film"},{"n":"Grand Cinema","u":"https://gcinemahls.wns.live/hls/stream.m3u8","c":"Film"},{"n":"Gravitas Movies","u":"https://d6dg3ebeih71x.cloudfront.net/Gravitas_Movies.m3u8","c":"Film"},{"n":"24 Hour Free Movies","u":"https://d1j2u714xk898n.cloudfront.net/scheduler/scheduleMaster/145.m3u8","c":"Film"},{"n":"Cafe Film","u":"https://cafefhls.wns.live/hls/stream.m3u8","c":"Film"},{"n":"Cartoonito Asia","u":"https://cdn4.skygo.mn/live/disk1/Boomerang/HLSv3-FTA/Boomerang.m3u8","c":"Anak"},{"n":"Nickelodeon","u":"https://stmv2.srvif.com/nicktoons/nicktoons/playlist.m3u8","c":"Anak"},{"n":"HappyKids","u":"https://dil9xdvretp0f.cloudfront.net/index.m3u8","c":"Anak"},{"n":"ducktv HD","u":"https://dash3.antik.sk/live/duck_tv/index.m3u8","c":"Anak"},{"n":"BabyFirst","u":"https://cdn.fast.jwp.services/v1/channel/1_jB6940Ei_TvhvIHDL/manifest.m3u8","c":"Anak"},{"n":"Qwest TV","u":"https://qwestjazz-rakuten.amagi.tv/hls/amagi_hls_data_rakutenAA-qwestjazz-rakuten/CDN/master.m3u8","c":"Musik"},{"n":"Deluxe Music","u":"https://sdn-global-live-streaming-packager-cache.3qsdn.com/13456/13456_264_live.m3u8","c":"Musik"},{"n":"Deluxe Dance","u":"https://sdn-global-live-streaming-packager-cache.3qsdn.com/64733/64733_264_live.m3u8","c":"Musik"},{"n":"DanceTV House Floor","u":"https://m2b2.worldcast.tv:7443/dancetelevisionfive/dancetelevisionfive.m3u8","c":"Musik"},{"n":"KpopTV Play","u":"https://live.kpoptv.top/cdn/index.m3u8","c":"Musik"},{"n":"4 Music","u":"https://musichls.persiana.live/hls/stream.m3u8","c":"Musik"},{"n":"Folx Music Television","u":"https://folxapp.b-cdn.net/1080p/index.m3u8","c":"Musik"},{"n":"Best of Dance TV","u":"https://m1b2.worldcast.tv/dancetelevisionone/dancetelevisionone.m3u8","c":"Musik"},{"n":"7S Music","u":"https://cdn.pishow.tv/ott/live/1257/master.m3u8","c":"Musik"},{"n":"Indonesiana.TV","u":"https://tvstreamcast.com/indonesiana.m3u8","c":"Hiburan"},{"n":"Entertainment Tonight","u":"https://enterbcef94b.airspace-cdn.cbsivideo.com/master.m3u8","c":"Hiburan"},{"n":"WildEarth","u":"https://dqga3jatxofgx.cloudfront.net/WildEarth.m3u8","c":"Dokumenter"},{"n":"DocuBox","u":"https://dash3.antik.sk/live/test_docubox_medium_atk/playlist.m3u8","c":"Dokumenter"},{"n":"Get.factual","u":"https://d1nhni5l2n8hjt.cloudfront.net/gf.m3u8","c":"Dokumenter"},{"n":"CNA Originals","u":"https://amg01082-cna-amg01082c1-rlaxx-us-11304.playouts.now.amagi.tv/playlist.m3u8","c":"Dokumenter"}];
-try { for (var _ei = DP_CH_EXTRA.length - 1; _ei >= 0; _ei--) DP_CH.unshift(DP_CH_EXTRA[_ei]);
-  var _el = document.getElementById('dpInfo'); if (_el) _el.textContent = 'Nonton TV — ' + DP_CH.length + ' channel (sumber baru)'; } catch (e) {}
 try {
-  var _ada = {}; DP_CH.forEach(function(c){ _ada[c.n.toLowerCase()] = 1; });
-  DP_CH_NEW.forEach(function(c){ var k = c.n.toLowerCase(); if (!_ada[k]) { DP_CH.push(c); _ada[k] = 1; } });
-  var _e2 = document.getElementById('dpInfo'); if (_e2) _e2.textContent = 'Nonton TV — ' + DP_CH.length + ' channel (sumber baru)';
-} catch (e) {}
-try {
-  var _ada3 = {}; DP_CH.forEach(function(c){ _ada3[c.n.toLowerCase()] = 1; });
-  DP_CH_TV.forEach(function(c){ var k = c.n.toLowerCase(); if (!_ada3[k]) { DP_CH.push(c); _ada3[k] = 1; } });
-  var _e3 = document.getElementById('dpInfo'); if (_e3) _e3.textContent = 'Nonton TV — ' + DP_CH.length + ' channel (sumber baru)';
+  var _semua = DP_CH_EXTRA.concat(DP_CH_MIRROR).concat(DP_CH_NEW).concat(DP_CH_TV).concat(DP_CH);
+  var _kunci = {}, _urut = [];
+  _semua.forEach(function(c){
+    var k = (c.n || '').toLowerCase() + '|' + (c.u || '') + '|' + (c.q || '');
+    if (!_kunci[k]) { _kunci[k] = 1; _urut.push(c); }
+  });
+  var _grup = {}, _nama = [];
+  _urut.forEach(function(c){
+    var b = String(c.n || '').replace(/\s+\d+$/, '');
+    var kb = b.toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (!_grup[kb]) { _grup[kb] = []; _grup[kb]._b = b; _nama.push(kb); }
+    _grup[kb].push(c);
+  });
+  var _final = [];
+  _nama.forEach(function(kb){
+    var a = _grup[kb], b = a._b;
+    if (a.length > 1) {
+      a.forEach(function(c, i){ _final.push({ n: b + ' ' + (i + 1), u: c.u, c: c.c, q: c.q }); });
+    } else {
+      _final.push({ n: a[0].n, u: a[0].u, c: a[0].c, q: a[0].q });
+    }
+  });
+  DP_CH = _final;
+  var _el = document.getElementById('dpInfo');
+  if (_el) _el.textContent = 'Nonton TV — ' + DP_CH.length + ' channel (sumber cadangan bernomor)';
 } catch (e) {}
 var dpHls = null;
 function bukaDiscover(){ gantiHalaman('discover'); dpRender(); }
