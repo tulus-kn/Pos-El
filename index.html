@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v4.11.0 · tema BBMe + Rubrik -->
+<!-- v4.11.1 · tema BBMe + Rubrik -->
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -320,7 +320,7 @@ body.chat-aktif { overflow: hidden; height: 100%; }
 #pfWrap { background: var(--av) !important; }
 #pfHuruf { color: var(--accent) !important; }
 
-/* ===== Discover / TV v4.11.0 ===== */
+/* ===== Discover / TV v4.11.1 ===== */
 #pageDiscover.active { display:flex; flex-direction:column; height:100vh; height:100dvh; overflow:hidden; }
 #pageDiscover .dp-wrap { flex:1; overflow-y:auto; padding:12px 12px 24px; -webkit-overflow-scrolling:touch; background:#fff; }
 .dp-player-box { position:sticky; top:0; z-index:5; background:#0b1622; border-radius:14px; overflow:hidden; margin-bottom:12px; }
@@ -337,7 +337,7 @@ body.chat-aktif { overflow: hidden; height: 100%; }
 .dp-hint { font-size:12px; color:#5a6b82; line-height:1.5; margin:4px 2px 0; }
 
 
-/* ===== Tentang v4.11.0 ===== */
+/* ===== Tentang v4.11.1 ===== */
 #pageTentang.active { display:flex; flex-direction:column; height:100vh; height:100dvh; overflow:hidden; }
 #pageTentang .tt-wrap { flex:1; overflow-y:auto; padding:16px 14px 28px; background:#fff; }
 .tt-logo { width:64px; height:64px; border-radius:18px; background:linear-gradient(135deg,#0f8fd8,#0b6ba8); color:#fff; font-size:26px; font-weight:800; display:flex; align-items:center; justify-content:center; margin:6px auto 10px; }
@@ -350,7 +350,7 @@ body.chat-aktif { overflow: hidden; height: 100%; }
 .tt-link { display:block; text-align:center; font-size:12.5px; color:#0b6ba8; text-decoration:none; margin:10px 0 0; }
 
 
-/* ===== Panggilan suara & video (v4.11.0) ===== */
+/* ===== Panggilan suara & video (v4.11.1) ===== */
 #callLayer{position:fixed;inset:0;z-index:9000;background:#0b141a;display:none;flex-direction:column;color:#fff}
 #callLayer.on{display:flex}
 #callTop{display:flex;align-items:center;gap:8px;padding:12px 14px;background:rgba(0,0,0,.35);flex:0 0 auto}
@@ -376,6 +376,15 @@ body.chat-aktif { overflow: hidden; height: 100%; }
 #callRing button{flex:1;padding:11px;border-radius:10px;border:0;font-weight:600;font-size:14px}
 #crTolak{background:#3a4a54;color:#fff}
 #crTerima{background:#20b15a;color:#fff}
+/* v4.11.1: panel galat kamera/mikrofon */
+#callErr{display:none;margin:8px 12px 0;padding:12px;background:#2a1a1c;border:1px solid #6c3b3f;border-radius:12px;font-size:12.5px;line-height:1.45;flex:0 0 auto;max-height:50vh;overflow:auto}
+#callErr.on{display:block}
+#callErr b{display:block;font-size:13.5px;margin-bottom:6px;color:#ffb0b0}
+#callErr .ce-diag{margin-top:8px;font-size:10.5px;opacity:.65;word-break:break-word;font-family:ui-monospace,monospace}
+#callErr .ce-act{display:flex;gap:8px;margin-top:10px}
+#callErr .ce-act button{flex:1;padding:9px;border-radius:9px;border:0;font-weight:600;font-size:13px}
+#ceRetry{background:#20b15a;color:#fff}
+#ceClose{background:#3a4a54;color:#fff}
 </style>
 </head>
 <body>
@@ -528,7 +537,7 @@ body.chat-aktif { overflow: hidden; height: 100%; }
         <p style="margin:8px 0 0;font-size:13px">Mode: <span id="setMode"></span></p>
         <div class="panel-refresh">
           <div class="panel-refresh-judul">Versi &amp; pembaruan</div>
-          <div class="panel-refresh-info">Versi web: <b id="setVersi">v4.11.0</b> • Mode: <span id="setModePanel"></span></div>
+          <div class="panel-refresh-info">Versi web: <b id="setVersi">v4.11.1</b> • Mode: <span id="setModePanel"></span></div>
           <div class="panel-refresh-btns">
             <button type="button" onclick="muatUlangSegar()">Muat ulang</button>
             <button type="button" class="sekunder" onclick="bersihkanCache()">Hapus cache</button>
@@ -741,7 +750,7 @@ body.chat-aktif { overflow: hidden; height: 100%; }
     <div class="tt-wrap">
       <div class="tt-logo">PE</div>
       <div class="tt-nama">Pos-El</div>
-      <div class="tt-ver">Versi web v4.11.0 · Chat + Rubrik + Discover + Panggilan</div>
+      <div class="tt-ver">Versi web v4.11.1 · Chat + Rubrik + Discover + Panggilan</div>
 
       <div class="tt-card">
         <b>Apa ini</b>
@@ -753,8 +762,8 @@ body.chat-aktif { overflow: hidden; height: 100%; }
         <ul class="tt-list">
           <li>Chat pribadi &amp; grup dengan PIN</li>
           <li>Rubrik — ruang publik anonim + PING (getar &amp; layar bergoyang)</li>
-          <li>Discover — nonton 193 channel TV publik (HLS), sumber diperbarui v4.11.0</li>
-          <li>Panggilan suara &amp; video (1-on-1 dan grup 3–4 orang, lewat WebRTC)</li>
+          <li>Discover — nonton 193 channel TV publik (HLS), sumber diperbarui v4.11.1</li>
+          <li>Panggilan suara &amp; video (1-on-1 dan grup 3–4 orang, lewat WebRTC) — v4.11.1: izin kamera/mikrofon diminta sejak app dibuka, ada panel diagnosa + tombol Coba lagi / Buka Izin</li>
           <li>Umpan cerita &amp; Now Playing</li>
           <li>Mode Cloud Supabase (sinkron antar HP)</li>
         </ul>
@@ -2971,7 +2980,7 @@ function salinLinkApp() { salinKe(LINK_APP, "Link disalin: " + LINK_APP); }
 function salinPin() { try { navigator.clipboard.writeText(me.pin); alert("PIN disalin: " + me.pin); } catch { prompt("Salin PIN:", me.pin); } }
 function tesPing() { tampilPing(me.display_name + " (tes)"); }
 
-/* ================= Panggilan suara & video (WebRTC, v4.11.0) ================= */
+/* ================= Panggilan suara & video (WebRTC, v4.11.1) ================= */
 var ICE_SERVERS = [
   { urls: "stun:stun.l.google.com:19302" },
   { urls: "stun:stun1.l.google.com:19302" },
@@ -3051,13 +3060,120 @@ async function terimaDering() {
   mulaiPanggilan(d.jenis, { terima: true });
 }
 
-async function ambilMedia() {
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error("Perangkat tidak mendukung panggilan. Buka lewat APK atau HTTPS.");
-  var c = PCALL.jenis === "video"
-    ? { audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: { width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 24 }, facingMode: "user" } }
-    : { audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: false };
-  PCALL.lokal = await navigator.mediaDevices.getUserMedia(c);
+/* ---------- ambil kamera/mikrofon (v4.11.1: bertingkat + diagnosa) ---------- */
+function pesanGalatMedia(e) {
+  var n = (e && e.name) || "", s = (e && e.message) || "";
+  if (n === "NotAllowedError" || n === "SecurityError" || /permission|not allowed|denied/i.test(s))
+    return "Izin belum diberikan. Di APK: saat dialog muncul pilih Izinkan. Kalau tidak muncul: Pengaturan HP → Aplikasi → Pos-El → Izin → izinkan Kamera dan Mikrofon. Di browser: ketuk ikon gembok di bilah alamat → Izin → Kamera & Mikrofon → Izinkan, lalu muat ulang.";
+  if (n === "NotFoundError" || n === "DevicesNotFoundError" || /not found/i.test(s))
+    return "Kamera/mikrofon tidak terdeteksi di perangkat ini.";
+  if (n === "NotReadableError" || /could not start|track start|source/i.test(s))
+    return "Mikrofon/kamera gagal dinyalakan. Biasanya karena salah satu hal ini:\n1. Masih dipakai aplikasi lain (panggilan lain, perekam suara, app TV/radio). Tutup aplikasi itu.\n2. Tombol pembatas mikrofon di HP sedang aktif (panel notifikasi ada ikon mikrofon dicoret, atau Pengaturan → Privasi → Mikrofon). Matikan.\n3. Izin sudah diingat sebagai ditolak. Buka Pengaturan → Aplikasi → Pos-El → Izin → Mikrofon & Kamera → izinkan.\nSetelah itu tekan Coba lagi.";
+  if (n === "OverconstrainedError") return "Kamera tidak mendukung setelan yang diminta.";
+  if (n === "NotSupportedError") return s;
+  return s || "Tidak diketahui";
 }
+async function diagMedia() {
+  var out = [];
+  try {
+    if (window.PosElNative && typeof window.PosElNative.izinMedia === "function") {
+      try { out.push("apk:" + window.PosElNative.izinMedia()); } catch (e) {}
+    }
+  } catch (e) {}
+  try {
+    if (navigator.permissions && navigator.permissions.query) {
+      for (var i = 0; i < 2; i++) {
+        var nm = i ? "camera" : "microphone";
+        try { var st = await navigator.permissions.query({ name: nm }); out.push(nm + ":" + st.state); } catch (e) { out.push(nm + ":?"); }
+      }
+    }
+  } catch (e) {}
+  try {
+    var ds = await navigator.mediaDevices.enumerateDevices();
+    var am = 0, vm = 0;
+    ds.forEach(function (d) { if (d.kind === "audioinput") am++; if (d.kind === "videoinput") vm++; });
+    out.push("mic:" + am + " cam:" + vm);
+  } catch (e) {}
+  out.push("secure:" + (window.isSecureContext ? "ya" : "tidak"));
+  return out.join(" · ");
+}
+function sembunyikanGalatMedia() {
+  var el = $("callErr"); if (el) el.classList.remove("on");
+}
+function bukaIzinMedia() {
+  try {
+    if (window.PosElNative && typeof window.PosElNative.bukaIzinApp === "function") window.PosElNative.bukaIzinApp();
+  } catch (e) {}
+}
+async function tampilGalatMedia(e) {
+  var el = $("callErr"); if (!el) return;
+  var jenis = PCALL.jenis === "video" ? "Kamera & mikrofon" : "Mikrofon";
+  $("ceJudul").textContent = jenis + " tidak bisa dipakai";
+  $("cePesan").textContent = pesanGalatMedia(e);
+  try {
+    if (window.PosElNative && typeof window.PosElNative.bukaIzinApp === "function") $("ceIzin").style.display = "";
+  } catch (x) {}
+  $("ceDiag").textContent = "kode: " + ((e && e.name) || "-") + " | " + ((e && e.message) || "-") + "\n" + (await diagMedia());
+  el.classList.add("on");
+  var lok0 = $("callLokal"); if (lok0) lok0.style.display = "none";
+  PCALL.galat = true;
+  if ($("callInfo")) $("callInfo").textContent = "Butuh izin";
+}
+async function ambilMedia() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    var er = new Error("Perangkat tidak mendukung panggilan. Buka lewat APK atau HTTPS.");
+    er.name = "NotSupportedError";
+    throw er;
+  }
+  var ma = { echoCancellation: true, noiseSuppression: true, autoGainControl: true };
+  var daftar = PCALL.jenis === "video"
+    ? [
+        { audio: ma, video: { width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 24 }, facingMode: "user" } },
+        { audio: ma, video: true },
+        { audio: ma, video: false }
+      ]
+    : [{ audio: ma, video: false }, { audio: true, video: false }];
+  var galat = null;
+  for (var i = 0; i < daftar.length; i++) {
+    try {
+      PCALL.lokal = await navigator.mediaDevices.getUserMedia(daftar[i]);
+      PCALL.tingkatMedia = i;
+      if (PCALL.jenis === "video" && PCALL.lokal.getVideoTracks().length === 0) PCALL.tanpaKamera = true;
+      return;
+    } catch (e) {
+      galat = e;
+      /* izin ditolak / tidak ada perangkat → turun tingkat tidak akan menolong */
+      if (e && (e.name === "NotAllowedError" || e.name === "SecurityError" || e.name === "NotFoundError" || e.name === "DevicesNotFoundError")) throw e;
+      await new Promise(function (r) { setTimeout(r, 400); });
+    }
+  }
+  throw galat || new Error("Gagal mengambil kamera/mikrofon");
+}
+async function cobaLagiMedia() {
+  if (!PCALL.aktif || PCALL.cobaLagi) return;
+  PCALL.cobaLagi = true;
+  var bt = $("ceRetry"); if (bt) { bt.disabled = true; bt.textContent = "Mencoba…"; }
+  try {
+    await ambilMedia();
+  } catch (e) {
+    PCALL.cobaLagi = false;
+    if (bt) { bt.disabled = false; bt.textContent = "Coba lagi"; }
+    await tampilGalatMedia(e);
+    return;
+  }
+  PCALL.cobaLagi = false;
+  PCALL.galat = false;
+  if (bt) { bt.disabled = false; bt.textContent = "Coba lagi"; }
+  sembunyikanGalatMedia();
+  lanjutPanggilan(PCALL.opsiDering);
+}
+
+/* balik dari Pengaturan Android setelah memberi izin → coba otomatis */
+try {
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible" && PCALL.aktif && PCALL.galat) cobaLagiMedia();
+  });
+} catch (e) {}
 
 function pasangKanal(room) {
   try { if (PCALL.chan) sb.removeChannel(PCALL.chan); } catch (e) {}
@@ -3175,6 +3291,34 @@ function mulaiTimer() {
   }, 1000);
 }
 
+function lanjutPanggilan(dering) {
+  var lok = $("callLokal");
+  var adaLokal = !!(PCALL.lokal && PCALL.lokal.getVideoTracks().length);
+  if (lok) {
+    lok.srcObject = PCALL.lokal || null;
+    lok.style.display = (PCALL.jenis === "video" && adaLokal) ? "" : "none";
+  }
+  PCALL.tanpaKamera = !adaLokal;
+  if (PCALL.jenis === "video" && adaLokal) { $("cbtnCam").style.display = ""; }
+  pasangKanal(PCALL.room);
+  kirimSig({ t: "join", from: me.id, nama: me.display_name, room: PCALL.room, jenis: adaLokal ? PCALL.jenis : "audio" });
+  if (dering) {
+    kirimRing({
+      t: "ring",
+      from: me.id,
+      nama: me.display_name,
+      room: PCALL.room,
+      jenis: adaLokal ? PCALL.jenis : "audio",
+      to: chatAktif.kind === "dm" ? chatAktif.peerId : "",
+      gid: chatAktif.kind === "group" ? chatAktif.id : ""
+    });
+  }
+  if (PCALL.jenis === "video" && !adaLokal) {
+    if ($("callInfo")) $("callInfo").textContent = "Kamera mati, suara saja";
+  }
+  mulaiTimer();
+}
+
 async function mulaiPanggilan(jenis, opsi) {
   opsi = opsi || {};
   if (!sb || mode !== "cloud") { alert("Panggilan hanya jalan di mode Cloud (sudah login)."); return; }
@@ -3183,7 +3327,9 @@ async function mulaiPanggilan(jenis, opsi) {
   PCALL.aktif = true;
   PCALL.jenis = jenis === "audio" ? "audio" : "video";
   PCALL.room = kunciRuang();
+  PCALL.opsiDering = !opsi.terima;
   PCALL.pcs = {}; PCALL.cand = {}; PCALL.nama = {}; PCALL.mic = true; PCALL.cam = PCALL.jenis === "video";
+  PCALL.lokal = null; PCALL.tanpaKamera = false; PCALL.galat = false; PCALL.cobaLagi = false;
   $("callWho").textContent = namaRuangPanggilan();
   $("callInfo").textContent = opsi.terima ? "Menyambungkan…" : "Memanggil…";
   $("callTimer").textContent = "00:00";
@@ -3191,31 +3337,15 @@ async function mulaiPanggilan(jenis, opsi) {
   $("cbtnMic").classList.remove("off"); $("cbtnMic").textContent = "🎤";
   $("cbtnCam").classList.remove("off"); $("cbtnCam").textContent = "🎥";
   $("cbtnCam").style.display = PCALL.jenis === "video" ? "" : "none";
+  sembunyikanGalatMedia();
   $("callLayer").classList.add("on");
   try {
     await ambilMedia();
   } catch (e) {
-    alert("Tidak bisa memakai " + (PCALL.jenis === "video" ? "kamera & mikrofon" : "mikrofon") + ".\n" + (e && e.message ? e.message : e) + "\n\nDi APK: izinkan Kamera & Mikrofon untuk Pos-El.");
-    bersihPanggilan();
+    await tampilGalatMedia(e);
     return;
   }
-  var lok = $("callLokal");
-  lok.srcObject = PCALL.lokal;
-  lok.style.display = PCALL.jenis === "video" ? "" : "none";
-  pasangKanal(PCALL.room);
-  kirimSig({ t: "join", from: me.id, nama: me.display_name, room: PCALL.room, jenis: PCALL.jenis });
-  if (!opsi.terima) {
-    kirimRing({
-      t: "ring",
-      from: me.id,
-      nama: me.display_name,
-      room: PCALL.room,
-      jenis: PCALL.jenis,
-      to: chatAktif.kind === "dm" ? chatAktif.peerId : "",
-      gid: chatAktif.kind === "group" ? chatAktif.id : ""
-    });
-  }
-  mulaiTimer();
+  lanjutPanggilan(PCALL.opsiDering);
 }
 
 function toggleMic() {
@@ -3252,9 +3382,10 @@ function bersihPanggilan() {
   var box = $("callTiles"); if (box) { box.innerHTML = ""; box.className = ""; }
   var lok = $("callLokal"); if (lok) { lok.srcObject = null; }
   var lay = $("callLayer"); if (lay) lay.classList.remove("on");
+  sembunyikanGalatMedia();
   if ($("callInfo")) $("callInfo").textContent = "";
   if ($("callTimer")) $("callTimer").textContent = "00:00";
-  PCALL.aktif = false; PCALL.room = ""; PCALL.pcs = {}; PCALL.cand = {};
+  PCALL.aktif = false; PCALL.room = ""; PCALL.pcs = {}; PCALL.cand = {}; PCALL.tanpaKamera = false; PCALL.galat = false; PCALL.cobaLagi = false;
 }
 
 /* tombol di HTML memanggil fungsi ini dari scope global */
@@ -3266,6 +3397,8 @@ try {
     tolakDering: tolakDering,
     toggleMic: toggleMic,
     toggleCam: toggleCam,
+    cobaLagiMedia: cobaLagiMedia,
+    bukaIzinMedia: bukaIzinMedia,
     langgananDering: langgananDering
   });
 } catch (e) {}
@@ -3701,7 +3834,7 @@ window.bukaRubrik = bukaRubrik; window.tutupRubrik = tutupRubrik; window.kirimRu
 //# sourceMappingURL=hls.min.js.map
 </script>
 <script>
-/* ===== Discover / TV v4.11.0 ===== */
+/* ===== Discover / TV v4.11.1 ===== */
 var DP_CH_EXTRA = [
   {"n": "RCTI", "u": "", "c": "Indonesia", "q": "1"},
   {"n": "RCTI", "u": "", "c": "Indonesia", "q": "1|2"},
@@ -3954,6 +4087,12 @@ function dpInfo(){
 <div id="callLayer">
   <div id="callTop"><b id="callWho">Panggilan</b><span id="callInfo">Menghubungkan…</span><span id="callTimer">00:00</span></div>
   <div id="callTiles"></div>
+  <div id="callErr">
+    <b id="ceJudul">Kamera/mikrofon tidak bisa dipakai</b>
+    <div id="cePesan"></div>
+    <div class="ce-diag" id="ceDiag"></div>
+    <div class="ce-act"><button id="ceIzin" onclick="bukaIzinMedia()" style="display:none;background:#1f6feb;color:#fff">Buka Izin</button><button id="ceRetry" onclick="cobaLagiMedia()">Coba lagi</button><button id="ceClose" onclick="akhiriPanggilan(true)">Tutup</button></div>
+  </div>
   <video id="callLokal" autoplay playsinline muted></video>
   <div id="callBar">
     <button class="cbtn" id="cbtnMic" onclick="toggleMic()" title="Mikrofon">🎤</button>
